@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>新建研究 · ResearchGPT</title>
+  <link rel="icon" href="assets/researchgpt.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <a class="brand" href="./"><img src="assets/researchgpt.svg" width="24" height="24" alt="">ResearchGPT</a>
+  <nav aria-label="主导航"><a href="example/paper.html">论文样例</a><a href="README.md">安装文档</a><a href="https://github.com/Scodive/ResearchGPT">GitHub</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>新建研究</h1>
+  <div class="field">
+    <div class="label-row"><label for="idea">研究想法</label><span id="character-count"></span></div>
+    <textarea id="idea" maxlength="20000" rows="4" placeholder="输入研究问题或 idea"></textarea>
+  </div>
+  <div class="meta-row"><span id="draft-status" role="status"></span><button id="clear-draft" class="plain" type="button" hidden>清除草稿</button></div>
+  <div class="row">
+    <div class="field"><label for="entry">使用方式</label><select id="entry"><option value="api">API 工作台</option><option value="cli" selected>终端 CLI</option><option value="skill">Agent Skill</option></select></div>
+    <div class="field" id="agent-option"><label for="agent">宿主</label><select id="agent"><option value="codex">Codex</option><option value="dsh">DeepSeek Harness</option></select></div>
+    <div class="field"><label for="language">论文语言</label><select id="language"><option value="english">English</option><option value="chinese">简体中文</option></select></div>
+  </div>
+  <section id="api-fields" hidden aria-label="API 设置">
+    <div class="row">
+      <div class="field"><label for="provider">服务商</label><select id="provider"><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option></select></div>
+      <div class="field"><label for="model">模型</label><input id="model" maxlength="200" placeholder="服务商默认" spellcheck="false"></div>
+    </div>
+    <div class="field"><label for="key">API Key</label><input id="key" type="password" maxlength="4096" autocomplete="off" spellcheck="false"></div>
+    <div class="submit-row"><span class="privacy">研究内容 → 模型服务商（按账户计费）<br>检索词 → Crossref</span><button id="run" class="primary" type="button" disabled>开始研究</button></div>
+  </section>
+  <section class="command-panel" aria-label="运行命令">
+    <div class="label-row"><label id="command-label" for="command">终端命令</label><select id="shell" aria-label="终端类型"><option value="posix">macOS / Linux</option><option value="powershell">PowerShell</option></select></div>
+    <pre id="command" tabindex="0"></pre>
+    <div class="submit-row"><span role="status" id="copy-status"></span><button type="button" id="copy-command" class="primary" disabled>复制命令</button></div>
+  </section>
+  <section id="job-panel" hidden aria-label="当前研究"><h2>当前研究</h2><p role="status" id="job-status"></p><ol id="job-stages"></ol><p id="job-dir"></p><div id="job-actions"></div></section>
+  <footer><a href="researchgpt-plugin.zip" download>下载插件包</a><a href="SECURITY.md">安全说明</a></footer>
+</main>
+</body></html>

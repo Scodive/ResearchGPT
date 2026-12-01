@@ -1,0 +1,1631 @@
+{
+  "origin": {
+    "agent": "codex",
+    "completedOn": "2026-12-01",
+    "workflow": "Resumed long-form proposal. Two related works added during review, then reviewed again."
+  },
+  "idea": "Budget-aware citation verification for retrieval-augmented research agents: design and critically situate a method that combines source identity checks and claim-to-source passage verification under a fixed token budget. Produce a substantive English research proposal with a concrete algorithm, comparison to existing citation verification methods, a reproducible planned evaluation, real primary sources and explicit limitations. Do not claim experiments were run or invent numerical results.",
+  "sources": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "sourcecheckup-2025",
+        "title": "An automated framework for assessing how well LLMs cite relevant medical references",
+        "authors": [
+          "Kevin Wu",
+          "Eric Wu",
+          "Kevin Wei",
+          "Angela Zhang",
+          "Allison Casasola",
+          "Teresa Nguyen",
+          "Sith Riantawan",
+          "Patricia Shi",
+          "Daniel Ho",
+          "James Zou"
+        ],
+        "year": 2025,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003634/",
+        "doi": "10.1038/s41467-025-58551-6",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "Nature Communications; method + benchmark. Read statement parsing, URL source parsing, source verification, and data availability sections. SourceCheckup downloads cited URLs, extracts independently verifiable statements, and evaluates every statement-source pair separately. It retains HTTP-200 sources and excludes documents exceeding its model context limit. This is close prior work combining source accessibility checks with semantic support verification. Accessibility checking is weaker than matching bibliographic identity. Its exhaustive pairwise evaluation provides a useful comparison for selective verification under a shared token budget. Raw cited webpage files are excluded from the released data, creating a replay limitation."
+      },
+      {
+        "id": "alce-2023",
+        "title": "Enabling Large Language Models to Generate Text with Citations",
+        "authors": [
+          "Tianyu Gao",
+          "Howard Yen",
+          "Jiatong Yu",
+          "Danqi Chen"
+        ],
+        "year": 2023,
+        "url": "https://aclanthology.org/2023.emnlp-main.398/",
+        "doi": "10.18653/v1/2023.emnlp-main.398",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "EMNLP 2023; method + benchmark. Read task/dataset definitions and Section 3.3 on citation quality. ALCE evaluates ASQA, QAMPARI, and ELI5 with retrieval corpora. Citation recall checks whether concatenated cited passages entail a statement; citation precision checks whether citations contribute support, including a removal test. It explicitly distinguishes citation quality from answer correctness and fluency. These are relevant evaluation baselines, but passage entailment does not authenticate scholarly metadata. The paper also notes limitations in handling partial support. Budget comparisons should account for all entailment calls, including removal tests."
+      },
+      {
+        "id": "citecheck-khajavi-2026",
+        "title": "CiteCheck: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text",
+        "authors": [
+          "Khashayar Khajavi",
+          "Shaghayegh Sadeghi",
+          "Rise Adhikari",
+          "Alexander Tessier"
+        ],
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2605.27700v2",
+        "doi": "10.48550/arXiv.2605.27700",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "arXiv preprint, v2 dated 3 October 2026; method + benchmark. Read Sections 3.1–3.3 and limitations in the HTML full text. It retrieves candidate publications through scholarly services, compares citation metadata using a structured LLM verifier, assigns Exact/Minor/Major labels, and optionally reviews suspicious identifier matches. The paper explicitly excludes claim-support verification from its task. This is a close identity-verification baseline, including an existing retrieval cascade and conditional escalation. Its benchmark uses controlled physics citation corruptions; external-service latency, coverage, and domain transfer remain limitations. It does not establish performance for the proposed joint task."
+      },
+      {
+        "id": "rarr-2023",
+        "title": "RARR: Researching and Revising What Language Models Say, Using Language Models",
+        "authors": [
+          "Luyu Gao",
+          "Zhuyun Dai",
+          "Panupong Pasupat",
+          "Anthony Chen",
+          "Arun Tejasvi Chaganty",
+          "Yicheng Fan",
+          "Vincent Zhao",
+          "Ni Lao",
+          "Hongrae Lee",
+          "Da-Cheng Juan",
+          "Kelvin Guu"
+        ],
+        "year": 2023,
+        "url": "https://aclanthology.org/2023.acl-long.910/",
+        "doi": "10.18653/v1/2023.acl-long.910",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "ACL 2023; pure method. Verified published metadata and read research, revision-overview, attribution-report, and evaluation passages through the arXiv HTML version after ACL PDF timeouts. RARR generates verification questions, retrieves evidence snippets, and revises unsupported content while seeking preservation. Its attribution report selects at most five snippets using a coverage objective, although research and revision can consume more evidence. Thus limited final evidence selection already exists and must be distinguished from limiting total verification tokens. Post-hoc evidence discovery can also change the source being attributed, unlike checking an originally cited source."
+      },
+      {
+        "id": "ais-2023",
+        "title": "Measuring Attribution in Natural Language Generation Models",
+        "authors": [
+          "Hannah Rashkin",
+          "Vitaly Nikolaev",
+          "Matthew Lamm",
+          "Lora Aroyo",
+          "Michael Collins",
+          "Dipanjan Das",
+          "Slav Petrov",
+          "Gaurav Singh Tomar",
+          "Iulia Turc",
+          "David Reitter"
+        ],
+        "year": 2023,
+        "url": "https://aclanthology.org/2023.cl-4.2/",
+        "doi": "10.1162/coli_a_00486",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "Computational Linguistics 49(4); evaluation framework. Read the publisher-linked abstract and bibliographic record. AIS defines attribution against an independently provided source and introduces a two-stage annotation pipeline, validated across conversational QA, summarization, and table-to-text tasks. It supplies a conceptual basis for human support judgments. The abstract does not establish bibliographic identity verification, budget allocation, or a guarantee of real-world truth. Detailed annotation guidelines were not examined in this retrieval."
+      },
+      {
+        "id": "attributionbench-2024",
+        "title": "AttributionBench: How Hard is Automatic Attribution Evaluation?",
+        "authors": [
+          "Yifei Li",
+          "Xiang Yue",
+          "Zeyi Liao",
+          "Huan Sun"
+        ],
+        "year": 2024,
+        "url": "https://aclanthology.org/2024.findings-acl.886/",
+        "doi": "10.18653/v1/2024.findings-acl.886",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "Findings of ACL 2024; pure benchmark. Read task formulation, dataset construction, and error-analysis passages. The benchmark combines existing attribution datasets into label-balanced binary support judgments with in-distribution and out-of-distribution evaluations. Its analysis identifies nuanced-information failures and mismatches between evidence visible to models and full webpages visible to human annotators. This directly motivates fixing the evidence available to evaluators and annotators in a budgeted study. Its labels assess attribution, rather than reference existence; label balancing also differs from deployment prevalence."
+      },
+      {
+        "id": "veriscore-2024",
+        "title": "VeriScore: Evaluating the factuality of verifiable claims in long-form text generation",
+        "authors": [
+          "Yixiao Song",
+          "Yekyung Kim",
+          "Mohit Iyyer"
+        ],
+        "year": 2024,
+        "url": "https://aclanthology.org/2024.findings-emnlp.552/",
+        "doi": "10.18653/v1/2024.findings-emnlp.552",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "Findings of EMNLP 2024; pure method. Read Sections 2.1–2.4. VeriScore extracts self-contained verifiable claims while retaining necessary modifiers and excluding advice, fiction, and subjective content. It searches using each extracted claim, gathers up to ten search results, and checks support, contradiction, or inconclusiveness. It also discusses cheaper open-weight implementations. This supplies claim-extraction and verification baselines and cautions against losing qualifiers. Its open-web evidence search assesses factuality and need not verify the source originally cited by an agent; that distinction should remain explicit."
+      },
+      {
+        "id": "factscore-2023",
+        "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+        "authors": [
+          "Sewon Min",
+          "Kalpesh Krishna",
+          "Xinxi Lyu",
+          "Mike Lewis",
+          "Wen-tau Yih",
+          "Pang Wei Koh",
+          "Mohit Iyyer",
+          "Luke Zettlemoyer",
+          "Hannaneh Hajishirzi"
+        ],
+        "year": 2023,
+        "url": "https://aclanthology.org/2023.emnlp-main.741/",
+        "doi": "10.18653/v1/2023.emnlp-main.741",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "EMNLP 2023; pure method. Read the official abstract and retrieved opening PDF text. FActScore decomposes generated text into atomic facts and measures the proportion supported by a knowledge source; it also proposes retrieval-plus-LM automation. The principal application described is biography generation. Relevant as a factual-precision baseline, but finding support elsewhere differs from validating a particular citation. Full method details and implementation were not audited. The PDF names Pang Wei Koh, whereas the Anthology metadata abbreviates this to Pang Koh; the author list here follows the PDF."
+      },
+      {
+        "id": "refchecker-2024",
+        "title": "Knowledge-Centric Hallucination Detection",
+        "authors": [
+          "Xiangkun Hu",
+          "Dongyu Ru",
+          "Lin Qiu",
+          "Qipeng Guo",
+          "Tianhang Zhang",
+          "Yang Xu",
+          "Yun Luo",
+          "Pengfei Liu",
+          "Yue Zhang",
+          "Zheng Zhang"
+        ],
+        "year": 2024,
+        "url": "https://aclanthology.org/2024.emnlp-main.395/",
+        "doi": "10.18653/v1/2024.emnlp-main.395",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "EMNLP 2024; method + benchmark. Read the published abstract and compared its metadata with arXiv:2405.14486, titled RefChecker: Reference-based Fine-grained Hallucination Checker and Benchmark for Large Language Models. RefChecker extracts claim-triplets and checks them against references across zero, noisy, and accurate context settings. Relevant for testing verification granularity and robustness to evidence quality. The published and preprint titles and reported improvements differ, so they should not be treated as interchangeable versions. This entry uses published metadata; no numerical comparison is imported."
+      },
+      {
+        "id": "citeme-2024",
+        "title": "CiteME: Can Language Models Accurately Cite Scientific Claims?",
+        "authors": [
+          "Ori Press",
+          "Andreas Hochlehnert",
+          "Ameya Prabhu",
+          "Vishaal Udandarao",
+          "Ofir Press",
+          "Matthias Bethge"
+        ],
+        "year": 2024,
+        "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/0ef47f7b768e1a012e3d995ac8d8fac7-Abstract-Datasets_and_Benchmarks_Track.html",
+        "doi": "10.52202/079017-0252",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "NeurIPS 2024 Datasets and Benchmarks Track; method + benchmark. Read the official proceedings abstract and metadata. CiteME asks systems to identify a referenced paper from a scientific text excerpt; CiteAgent can search and read papers. Useful for assessing scholarly source discovery and distinguishing citation attribution from semantic verification. Recovering the intended paper is not equivalent to establishing that its passages support a claim. The benchmark data, agent implementation, and detailed interaction budgets were not inspected."
+      },
+      {
+        "id": "hallucinator-2026",
+        "title": "Experience Paper: Is This the Real Life? Is This Just Fantasy? Hunting for Hallucinated References in Paper Submissions",
+        "authors": [
+          "Gianluca Stringhini",
+          "Jeremy Blackburn"
+        ],
+        "year": 2026,
+        "url": "https://seclab.bu.edu/people/gianluca/papers/hallucinator-metacrisp2026.pdf",
+        "doi": null,
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "Author-hosted 2026 experience paper; system/tool. Read methodology and implementation-related passages. HALLUCINATOR extracts PDF references, matches titles and author sets against multiple databases, and checks supplied DOI/arXiv identifiers for mismatches. The described version does not implement year and venue matching. It discusses parsing errors, inconsistent metadata, rate limits, local databases, and caching. This is a relevant largely non-LLM identity baseline and supports counting external-service costs separately from model tokens. Bibliographic verification does not establish claim support. A DOI and formal publication record were not confirmed."
+      },
+      {
+        "id": "citecheck-lee-2026",
+        "title": "citecheck: An MCP Server for Automated Bibliographic Verification and Repair in Scholarly Manuscripts",
+        "authors": [
+          "Junhyeok Lee"
+        ],
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2603.17339v1",
+        "doi": "10.48550/arXiv.2603.17339",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "arXiv preprint; system/tool. Read the abstract and submission metadata. This distinct lowercase citecheck system extracts references from manuscript files, validates them against PubMed, Crossref, arXiv, and Semantic Scholar, and produces correction proposals. The abstract describes manifestation-aware matching and replacement-safety diagnostics. Relevant to handling preprint/published variants and safe identity repair. Its reported repository tests are author-reported software evidence, not a demonstrated citation-verification benchmark result. Code and tests were not run or inspected."
+      },
+      {
+        "id": "openfc-2026",
+        "title": "OpenFC: Learning Verification Policies towards Open-Search Fact Checking",
+        "authors": [
+          "Xinming Wang",
+          "Kaixiang Qiu",
+          "Yansong Lin",
+          "Chunji Lv",
+          "Yi Chen",
+          "Boran Wang",
+          "Hong-Ming Yang",
+          "Xu-Yao Zhang"
+        ],
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2609.33579v1",
+        "doi": "10.48550/arXiv.2609.33579",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "arXiv preprint; pure method. Read problem formulation, environment settings, and tool-budget reward passages. OpenFC trains a unified controller for reasoning, Search/Visit actions, and stopping, with a maximum tool-call budget and efficiency-related rewards. It distinguishes Supported, Refuted, Conflicting Evidence, and Not Enough Information. This is important prior art against claiming novelty for budget-aware sequential verification generally. A hard shared token budget across bibliographic identity checks and original-citation passage checks is a different proposed setting, whose distinctiveness still needs testing. Code/checkpoint availability was not independently verified."
+      },
+      {
+        "id": "lmvu-2026",
+        "title": "Learning Marginal Viewpoint Utility for Budgeted Evidence Selection in RAG",
+        "authors": [
+          "Yiyang Duan",
+          "Ziqi Yu",
+          "Tiantong Wu",
+          "Yebo Wu",
+          "Wei Yang Bryan Lim"
+        ],
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2610.29234v1",
+        "doi": "10.48550/arXiv.2610.29234",
+        "accessedAt": "2026-11-05",
+        "readLevel": "full-text",
+        "notes": "arXiv preprint; pure method. Read problem formulation, learned ranking, sequential allocation descriptions, and limitations. LMVU selects evidence under a token constraint using a state-conditioned ranker trained on marginal viewpoint coverage; gold viewpoint labels are unavailable at inference. Exact coverage oracles measure headroom within the same candidate pool. This is close prior art for marginal-utility evidence allocation. Its budget limits selected context rather than total verification computation, and its target is viewpoint coverage rather than citation correctness. The paper states that its learned scorer has no coverage approximation guarantee."
+      },
+      {
+        "id": "qasper-2021",
+        "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+        "authors": [
+          "Pradeep Dasigi",
+          "Kyle Lo",
+          "Iz Beltagy",
+          "Arman Cohan",
+          "Noah A. Smith",
+          "Matt Gardner"
+        ],
+        "year": 2021,
+        "url": "https://aclanthology.org/2021.naacl-main.365/",
+        "doi": "10.18653/v1/2021.naacl-main.365",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "NAACL 2021; pure benchmark. Read the official abstract and metadata. Qasper contains practitioner-authored questions about NLP papers, with answers and supporting evidence supplied by separate practitioners reading the full text. Relevant for evaluating passage retrieval and evidence sufficiency within research papers. It is not directly a benchmark of fabricated bibliographic identities or generated claim-citation correctness; adapting it would require additional labels and a declared protocol. Dataset files, split integrity, and evidence completeness were not audited."
+      },
+      {
+        "id": "scifact-2020",
+        "title": "Fact or Fiction: Verifying Scientific Claims",
+        "authors": [
+          "David Wadden",
+          "Shanchuan Lin",
+          "Kyle Lo",
+          "Lucy Lu Wang",
+          "Madeleine van Zuylen",
+          "Arman Cohan",
+          "Hannaneh Hajishirzi"
+        ],
+        "year": 2020,
+        "url": "https://aclanthology.org/2020.emnlp-main.609/",
+        "doi": "10.18653/v1/2020.emnlp-main.609",
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "EMNLP 2020; method + benchmark. Read the official abstract and retrieved task-definition passages. SciFact pairs expert-written scientific claims with research abstracts, support/refutation labels, and evidence rationales. It provides a scientific-domain testbed for evidence retrieval and support-versus-refutation judgments. These are claim-document relationships, not comprehensive judgments of scientific truth. The corpus does not directly supply corrupted reference identities or full-paper passage verification cases; those would require separately documented extensions."
+      },
+      {
+        "id": "manual-reference-dataset-2026",
+        "title": "Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools",
+        "authors": [
+          "Fidan Badalova",
+          "Philipp Mayr"
+        ],
+        "year": 2026,
+        "url": "https://zenodo.org/records/21457492",
+        "doi": "10.5281/zenodo.21457492",
+        "accessedAt": "2026-11-05",
+        "readLevel": "metadata",
+        "notes": "Primary dataset record, version 1.0.0, published 20 July 2026. Read the detailed record description, label definitions, composition, and DOI; did not download the CSV. It describes manual verification of 104 references from three documents and standardized outputs from five checking tools. A reference is not deemed problematic solely because one database lacks it. Useful as a small naturalistic identity-check stress set, with heterogeneous problematic-reference labels. The record explicitly rejects prevalence estimation and advertises a newer version that was not inspected."
+      },
+      {
+        "id": "hallucinationnerd-2026",
+        "title": "HallucinationNerd: A Framework and Tool to Detect Hallucinations and Unsupported Claims",
+        "authors": [
+          "Taranum Wasu",
+          "Harsh Kashyap",
+          "Vishnu Chennur",
+          "Dennis Shasha"
+        ],
+        "year": 2026,
+        "url": "https://www.mdpi.com/2078-2489/17/11/1053",
+        "doi": "10.3390/info17111053",
+        "notes": "Consulted the publisher text on cited-document retrieval, bounded passage context, graded verdicts and substitution evaluation. Selected character context is distinct from total model compute.",
+        "readLevel": "full-text",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "id": "citeaudit-2026",
+        "title": "CiteAudit: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the LLM Era",
+        "authors": [
+          "Kaiwen Shi",
+          "Weixiang Sun",
+          "Zheyuan Zhang",
+          "Lichao Sun",
+          "Nitesh V. Chawla",
+          "Yanfang Ye"
+        ],
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2602.23452v3",
+        "doi": "10.48550/arXiv.2602.23452",
+        "notes": "Compared v1 and v3 records and consulted v3 benchmark scope, taxonomy and annotation protocol. Authors differ across versions. Metadata labels alone cannot establish original-passage support.",
+        "readLevel": "full-text",
+        "accessedAt": "2026-12-01"
+      }
+    ],
+    "searchLog": [
+      {
+        "query": "citation verification source attribution ALCE AIS RARR research papers",
+        "url": "https://aclanthology.org/2023.emnlp-main.398/",
+        "outcome": "Initial discovery search followed by title-specific ACL searches identified ALCE, RARR, and AIS. Consulted official records and selected full-text sections where recorded."
+      },
+      {
+        "query": "citation hallucination bibliographic reference verification large language models paper",
+        "url": "https://arxiv.org/abs/2605.27700",
+        "outcome": "Broad discovery produced bibliographic-verification candidates; subsequent targeted searches and primary-page consultation established the CiteCheck record."
+      },
+      {
+        "query": "budget constrained adaptive retrieval evidence verification token budget paper",
+        "url": "https://arxiv.org/abs/2610.29234",
+        "outcome": "Explored budgeted retrieval and evidence selection. Later targeted searches identified LMVU, whose formulation and allocation method were consulted."
+      },
+      {
+        "query": "site:aclanthology.org \"Enabling Large Language Models to Generate Text with Citations\"",
+        "url": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+        "outcome": "Opened the official PDF and read task setup, datasets, and citation precision/recall definitions, including joint-evidence entailment and citation removal tests."
+      },
+      {
+        "query": "site:aclanthology.org \"RARR\" \"Researching\"",
+        "url": "https://aclanthology.org/2023.acl-long.910.pdf",
+        "outcome": "Verified official bibliographic metadata, but PDF retrieval timed out twice. Recovered substantive full text through the arXiv HTML version."
+      },
+      {
+        "query": "\"RARR\" \"arxiv\"",
+        "url": "https://arxiv.org/html/2210.08726",
+        "outcome": "Read research-stage query generation and retrieval, revision overview, attribution-report coverage selection, and evaluation passages."
+      },
+      {
+        "query": "site:aclanthology.org \"Attribution\" \"AIS\" \"Source\"",
+        "url": "https://aclanthology.org/2023.cl-4.2/",
+        "outcome": "Read the AIS abstract and verified authors, publication year, and DOI. Detailed annotation appendices were not consulted."
+      },
+      {
+        "query": "\"VeriScore\" verifiable claims paper",
+        "url": "https://aclanthology.org/2024.findings-emnlp.552.pdf",
+        "outcome": "Resolved the preprint to its published record and read extraction, evidence retrieval, verification, and score calculation sections."
+      },
+      {
+        "query": "\"FActScore\" fine grained atomic paper",
+        "url": "https://aclanthology.org/2023.emnlp-main.741/",
+        "outcome": "Read the official abstract and opening PDF text; confirmed published metadata and noticed the author-name abbreviation difference."
+      },
+      {
+        "query": "\"RefChecker\" claim triplets paper",
+        "url": "https://aclanthology.org/2024.emnlp-main.395/",
+        "outcome": "Consulted both arXiv and published abstracts. Confirmed that the published title is Knowledge-Centric Hallucination Detection; retained one deduplicated source."
+      },
+      {
+        "query": "\"AttrScore\" \"AttributionBench\" paper",
+        "url": "https://aclanthology.org/2024.findings-acl.886.pdf",
+        "outcome": "Read AttributionBench task formulation, dataset construction, and error-analysis passages. AttrScore was encountered as related work but not independently included."
+      },
+      {
+        "query": "\"citation\" \"verification\" \"CiteCheck\" paper",
+        "url": "https://arxiv.org/html/2605.27700",
+        "outcome": "Read the identity-verification method and limitations, then checked the abstract record for authors, DOI, and v2 date. Distinguished this system from Lee's lowercase citecheck."
+      },
+      {
+        "query": "\"Hallucinator\" citation Stringhini 2026 paper",
+        "url": "https://seclab.bu.edu/people/gianluca/papers/hallucinator-metacrisp2026.pdf",
+        "outcome": "Opened the author-hosted PDF and read methodology, matching limitations, caching, rate-limit, and database passages. No DOI was confirmed."
+      },
+      {
+        "query": "\"bibliographic\" \"verification\" \"Hallucinator\" paper",
+        "url": "https://arxiv.org/abs/2603.17339",
+        "outcome": "Related searches surfaced Lee's citecheck and a tool-comparison paper. Read citecheck's primary abstract and submission record; did not inspect its implementation."
+      },
+      {
+        "query": "\"fact verification\" \"budget\" \"LLM\" -site:mdpi.com",
+        "url": "https://arxiv.org/html/2609.33579",
+        "outcome": "Identified OpenFC and consulted its action-policy formulation, maximum tool-call constraint, environment, and tool-efficiency reward."
+      },
+      {
+        "query": "\"evidence selection\" \"token budget\" paper -site:reddit.com -site:mdpi.com",
+        "url": "https://arxiv.org/html/2610.29234",
+        "outcome": "Consulted LMVU's fixed-token coverage objective, learned marginal-utility ranking, allocation mechanism, and limitations. Other discovered candidates were not fully assessed."
+      },
+      {
+        "query": "\"An automated framework for assessing how well LLMs cite relevant medical references\"",
+        "url": "https://www.nature.com/articles/s41467-025-58551-6",
+        "outcome": "Found SourceCheckup and PubMed metadata. Direct publisher opening failed because of an inaccessible identity-provider redirect; recovered full text from PMC."
+      },
+      {
+        "query": "Consult SourceCheckup primary full text after publisher redirect failure",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003634/",
+        "outcome": "Read statement extraction, source downloading, support-check pairing, and data availability. Established a close comparison involving source accessibility and semantic verification."
+      },
+      {
+        "query": "\"CiteME\" \"Can Language Models Accurately Cite Scientific Claims\"",
+        "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/0ef47f7b768e1a012e3d995ac8d8fac7-Abstract-Datasets_and_Benchmarks_Track.html",
+        "outcome": "Read the official NeurIPS abstract and verified the full author list, track, year, and DOI."
+      },
+      {
+        "query": "\"A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers\"",
+        "url": "https://aclanthology.org/2021.naacl-main.365/",
+        "outcome": "Read the Qasper abstract and verified bibliographic metadata. Identified supporting-evidence annotations as potentially useful for planned evaluation."
+      },
+      {
+        "query": "\"Fact or Fiction: Verifying Scientific Claims\"",
+        "url": "https://aclanthology.org/2020.emnlp-main.609/",
+        "outcome": "Read the official SciFact abstract and retrieved task-definition passages; verified authors and source record."
+      },
+      {
+        "query": "\"Hallucinator\" citation Stringhini 2026 paper",
+        "url": "https://zenodo.org/records/21457492",
+        "outcome": "Followed the related primary dataset record and read verification criteria, composition, scope warning, version, and DOI. Did not download files or inspect the newer version."
+      },
+      {
+        "query": "HallucinationNerd: A Framework and Tool to Detect Hallucinations and Unsupported Claims",
+        "url": "https://www.mdpi.com/2078-2489/17/11/1053",
+        "outcome": "Consulted the publisher text on cited-document retrieval, bounded passage context, graded verdicts and substitution evaluation. Selected character context is distinct from total model compute."
+      },
+      {
+        "query": "CiteAudit: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the LLM Era",
+        "url": "https://arxiv.org/abs/2602.23452v3",
+        "outcome": "Compared v1 and v3 records and consulted v3 benchmark scope, taxonomy and annotation protocol. Authors differ across versions. Metadata labels alone cannot establish original-passage support."
+      }
+    ],
+    "limitations": [
+      "This is a targeted literature search, not a systematic review or an exhaustive novelty audit. Discovery of related work cannot establish that the proposed combination is novel.",
+      "Full-text labels mean substantive sections of an accessible paper were consulted; they do not mean every page, appendix, figure, or reference was read. Abstract-only and dataset-record consultations are explicitly identified.",
+      "The ACL RARR PDF timed out twice; its published metadata was verified on ACL Anthology, while substantive reading used the arXiv HTML version. Exact textual equivalence between versions was not checked.",
+      "The SourceCheckup publisher page redirected to an inaccessible identity provider. The PMC full-text copy supplied the consulted methods and availability statements.",
+      "Bibliographic metadata and DOIs were taken from primary paper, proceedings, repository, and dataset records. They were not all independently cross-validated through Crossref or other registry APIs.",
+      "Recent arXiv sources are identified as preprints; their peer-review status, reported findings, and implementation availability were not independently validated. No experiments, tool benchmarks, or numerical replications were run.",
+      "Benchmark files, licenses beyond consulted availability statements, split integrity, contamination risks, and annotation completeness were not audited. SourceCheckup's missing raw webpage snapshots and the uninspected newer reference-dataset version constrain reproducible reuse.",
+      "The selected evidence does not supply an already validated benchmark jointly labeling bibliographic identity and original-citation passage support under a total verification-token budget. Such joint labels and a cost-accounting protocol remain missing evidence.",
+      "Source existence, metadata agreement, accessibility, passage support, and real-world truth are distinct properties. Retrieval failure or absence from an index is insufficient evidence that a reference is fabricated.",
+      "Existing work already covers accessibility-plus-support checking, bibliographic retrieval cascades, limited attribution reports, learned verification policies, and token-budgeted evidence selection. Any proposal must compare against these mechanisms and distinguish selected-context budgets from total computation budgets.",
+      "Several batched discovery responses were truncated by tool-output limits. Selected primary records and relevant sections were subsequently opened directly; candidates left at discovery level are not presented as consulted sources."
+    ]
+  },
+  "outline": {
+    "schemaVersion": 1,
+    "title": "Budget-Aware Verification of Source Identity and Citation Support in Research Agents",
+    "researchQuestion": "Under a fixed total model-token budget, can an adaptive verifier reduce erroneous acceptance of scientific claim–citation groups while maintaining verification coverage, compared with matched sequential and fixed-allocation combinations of bibliographic identity checking and original-source passage verification? The study will test whether allocating effort across shared source identities, passage retrieval, semantic checks, and abstention provides benefits beyond simply combining existing verification components.",
+    "contribution": "We propose a budget-constrained citation-auditing framework that represents bibliographic identity and claim support as separate, dependent verification tasks. Its concrete mechanism is an adaptive scheduler over a graph of claims, references, and passages: it reuses source-level checks, estimates the expected reduction in decision loss from each available action, reserves the action's maximum token cost before execution, and stops or abstains when further verification cannot fit the remaining budget. The proposed research contribution is the allocation mechanism and its evaluation under a shared computation budget, rather than the combination of identity and entailment checks alone. Planned supporting contributions are a jointly annotated evaluation set, an auditable cost-accounting protocol, and comparisons against strong combinations of existing methods. No experiments have been run, no performance advantage is established, and distinctiveness remains conditional on comparison with SourceCheckup, bibliographic verification cascades, OpenFC, and budgeted evidence selection.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "purpose": "Motivate three concrete failures: a plausible reference that identifies the wrong work, a real and accessible paper that does not support the attributed claim, and an unresolved citation that a verifier incorrectly declares fabricated. Explain why research answers with repeated references create allocation opportunities: one identity check can benefit several claims, whereas semantic verification can require different passages for each claim. State the research question and falsifiable hypothesis that adaptive allocation improves the false-acceptance–coverage frontier at equal total model-token budgets. Explain that a fixed cascade may perform equally well or better, especially when scheduling overhead is large or identity errors are rare. Limit the scope to auditing frozen answers and their original citations; automatic answer revision and reference replacement are outside the primary task.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "alce-2023",
+          "citecheck-khajavi-2026"
+        ]
+      },
+      {
+        "id": "related-work",
+        "title": "Related Work and the Closest Reductions",
+        "purpose": "Organize related work by the property verified and the resource constrained. Treat SourceCheckup as a close accessibility-plus-support system whose exhaustive statement–source checking is an essential baseline, while distinguishing accessibility from bibliographic identity. Compare Khajavi et al.'s CiteCheck, HALLUCINATOR, and Lee's distinct lowercase citecheck as identity-verification approaches, acknowledging existing retrieval cascades, conditional escalation, and manifestation-aware matching. Explain ALCE's joint-evidence recall and citation-removal precision, AIS's attribution framing, and AttributionBench's evidence-visibility concerns. Position FActScore, VeriScore, and RefChecker as relevant claim decomposition and support-checking approaches without equating support elsewhere with support from the original citation. Distinguish CiteME's source discovery from support verification and RARR's bounded final attribution report from a bound on all verification computation. Address OpenFC's learned sequential verification policy and LMVU's marginal-utility allocation directly. Include a comparison table covering identity, original-source support, shared-source reuse, abstention, action selection, and budget accounting. State that neither adaptive verification nor marginal-utility selection is independently novel; the proposed contribution must survive a reduction to a strong composite pipeline using these existing components. Restrict claims about abstract-only sources to the supplied evidence.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "citecheck-khajavi-2026",
+          "hallucinator-2026",
+          "citecheck-lee-2026",
+          "alce-2023",
+          "ais-2023",
+          "attributionbench-2024",
+          "factscore-2023",
+          "veriscore-2024",
+          "refchecker-2024",
+          "citeme-2024",
+          "rarr-2023",
+          "openfc-2026",
+          "lmvu-2026"
+        ]
+      },
+      {
+        "id": "task-formulation",
+        "title": "Task Definition and Verification Semantics",
+        "purpose": "Define an input as a frozen research answer, its bibliography and citation links, an allowed evidence environment, and a token budget B. Represent each independently checkable claim with its qualifiers and associated citation group. Assign each reference an identity status: matched work, accepted manifestation of the same work, mismatched work, or unresolved. Record accessibility separately. Assign semantic judgments of full support, partial support, contradiction, no support, or insufficient evidence, retaining passage locations and the scope examined. A group may be accepted only when every cited reference has an accepted identity and the corresponding original-source passages jointly support the complete claim. Assess citation relevance separately so redundant references are distinguishable from identity or support failures. Preserve conflicting identifiers and metadata rather than silently choosing or repairing a reference. Allow passage checks before identity resolution, but prohibit final acceptance until identity is resolved. Distinguish a verified defect from an operational inability to verify; neither retrieval failure nor budget exhaustion establishes fabrication or lack of support.",
+        "citationIds": [
+          "alce-2023",
+          "ais-2023",
+          "citecheck-khajavi-2026",
+          "citecheck-lee-2026",
+          "veriscore-2024"
+        ]
+      },
+      {
+        "id": "budget-and-objective",
+        "title": "Resource Accounting and Decision Objective",
+        "purpose": "Define total model-token expenditure as the sum of input and output tokens across claim extraction, identity comparison, passage ranking when model-based, support judgments, scheduling when model-based, retries, and final report generation. Charge repeated and cached prompt tokens at their full logical token count for the primary computation comparison; report provider billing separately. Count exposed reasoning tokens and document any unavailable accounting fields. Enforce a hard cap only for configurations whose token accounting and maximum generation limits permit reliable reservation; other configurations cannot support a strict-budget claim. Track deterministic parsing, network requests, downloaded bytes, CPU time, wall-clock latency, and monetary cost separately. Constrain external access equally across methods and report cold-cache and within-answer reuse settings. Define a validation-selected decision loss that penalizes false acceptance, erroneous rejection, and abstention, with public weights and sensitivity analyses. Use this loss to guide scheduling, while evaluating the primary outcome through false acceptance and coverage without hiding errors in a single weighted score. Include all assigned cases in the denominator.",
+        "citationIds": [
+          "alce-2023",
+          "hallucinator-2026",
+          "openfc-2026",
+          "lmvu-2026"
+        ]
+      },
+      {
+        "id": "verification-architecture",
+        "title": "Verification Architecture and Evidence Provenance",
+        "purpose": "Construct a graph containing claim nodes, reference nodes, candidate-work records, document manifestations, passages, and claim–citation edges. Share identity decisions and retrieved document artifacts across repeated references, while preserving claim-specific semantic judgments. Implement deterministic identifier normalization and metadata comparison before optional model escalation; a successful HTTP response alone cannot establish identity. Retrieve passages only from the cited work or an explicitly accepted manifestation, preserving version-specific differences and unresolved conflicts. Use lexical retrieval as the default passage selector and evaluate an optional semantic reranker with its costs charged. Store source URLs, retrieval times, content hashes, metadata fields, page or section offsets, action traces, and the evidence actually shown to each judge. Keep source text isolated as untrusted data. Newly discovered sources may inform diagnostics but cannot validate an original citation by substitution.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "citecheck-khajavi-2026",
+          "hallucinator-2026",
+          "citecheck-lee-2026",
+          "attributionbench-2024"
+        ]
+      },
+      {
+        "id": "adaptive-allocation-algorithm",
+        "title": "Adaptive Allocation Algorithm",
+        "purpose": "Specify executable pseudocode for the proposed scheduler. First reserve reporting tokens, extract qualified claims and citation links within a capped allowance, and initialize the graph through deterministic parsing. At each step enumerate admissible actions: resolve a metadata conflict, inspect another identity candidate, retrieve an additional passage window, judge a claim against one passage or a passage set, escalate an uncertain judgment, or stop. Estimate each action's expected decrease in aggregate decision loss across affected claim groups, including the benefit of a shared reference check, and divide by its reserved token cost. Select the highest positive-score action that fits the remaining budget and external-access limits; execute it, debit actual usage, return unused reservation, and update the graph. Model-free actions remain subject to network and compute limits. Stop when no beneficial action fits and issue accepted, defective, or unresolved decisions with evidence and reasons. Fit the primary utility estimator from training-only action traces using observable state features such as metadata agreement, unresolved dependent claims, passage coverage, and judge uncertainty. Obtain action-outcome targets through bounded training-only exploration, not test labels or inference-time gold support. Freeze the estimator and thresholds before testing; account for training costs separately. Include a deterministic priority scheduler as a simpler alternative. Make no optimality or approximation guarantee because utility estimates, overlapping claims, and identity–support dependencies can violate greedy assumptions.",
+        "citationIds": [
+          "citecheck-khajavi-2026",
+          "openfc-2026",
+          "lmvu-2026",
+          "rarr-2023"
+        ]
+      },
+      {
+        "id": "benchmark-construction",
+        "title": "Planned Joint Identity-and-Support Evaluation Set",
+        "purpose": "Propose 1,200 annotated claim–citation groups across biomedical, computer-science, and physical-science research answers, with 600 naturally generated groups and 600 controlled variants; these are design targets, not collected observations. Generate frozen short research answers using two declared model families and retain their full answers, bibliographies, generation settings, and extraction failures. Sample natural groups through a preregistered seeded procedure without filtering out broken links, inaccessible sources, or difficult claims. Build controlled variants only from independently verified parent examples, introducing identity-only, support-only, combined, and benign manifestation changes. Include real-but-irrelevant papers, valid identifiers paired with conflicting titles, qualifier changes, partial support, multi-source support, and repeated citations. Balance controlled conditions explicitly and analyze them separately from natural error frequencies. Split parent examples and connected work or manifestation clusters before creating variants, targeting 60/20/20 training, validation, and test partitions; keep entire answer packets and source clusters together. Audit near duplicates and generator overlap. Treat SciFact and Qasper as supplementary support-oriented adaptations and the manual reference dataset as a small external identity stress set, subject to file, license, version, and overlap audits. None is assumed to supply the missing joint labels.",
+        "citationIds": [
+          "scifact-2020",
+          "qasper-2021",
+          "manual-reference-dataset-2026",
+          "citecheck-khajavi-2026",
+          "sourcecheckup-2025"
+        ]
+      },
+      {
+        "id": "annotation-protocol",
+        "title": "Annotation, Evidence Scope, and Adjudication",
+        "purpose": "Plan independent annotation by two qualified annotators, followed by adjudication, for bibliographic identity, manifestation equivalence, accessibility, qualified claim boundaries, individual-source support, and group-level support. Record minimal supporting or contradicting passages and mark partial support explicitly. Annotators must inspect the same frozen source versions available in the replay environment; their broader document access defines gold evidence availability, while the verifier's selected passages define what it actually observed. Report both document-level correctness and whether the evidence shown justifies the verifier's decision. Do not infer document-wide non-support from a failed passage search. Retain unresolved gold cases as a reported category and exclude them only from metrics requiring determinate truth labels, with explicit denominators and sensitivity analyses. Measure agreement before adjudication and document disagreements involving qualifiers, ambiguous references, and preprint-to-publication changes. Validate extraction quality on a manually segmented subset so claim decomposition errors remain visible in end-to-end evaluation.",
+        "citationIds": [
+          "ais-2023",
+          "attributionbench-2024",
+          "veriscore-2024",
+          "alce-2023",
+          "citecheck-lee-2026"
+        ]
+      },
+      {
+        "id": "comparison-methods",
+        "title": "Comparison Methods and Fairness Controls",
+        "purpose": "Define matched baselines using the same extraction model, identity candidates, source snapshots, passage retriever, support judge, token accounting, and permissible evidence pool. Include identity-only and support-only diagnostic systems; a SourceCheckup-inspired exhaustive pairwise checker with full identity checking added; identity-first and support-first cascades; fixed budget splits tuned on validation; round-robin allocation; and a shared-source-aware deterministic priority heuristic. Add an uncertainty-only scheduler to isolate the value of predicted action utility and dependency reuse. Where feasible, implement OpenFC-inspired sequential action selection and LMVU-inspired marginal-utility ranking adapted to the joint task; label these adaptations rather than claim faithful replications of uninspected implementations. Account for all ALCE-style joint-evidence and removal-test calls if used. Provide a high-budget audit reference without treating it as gold, and an offline oracle allocation only as labeled headroom on a small, fully enumerated action set. Report native-system comparisons separately where component differences prevent causal attribution. The decisive comparison is against the strongest validation-selected composite baseline, not either verification component alone.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "citecheck-khajavi-2026",
+          "hallucinator-2026",
+          "alce-2023",
+          "openfc-2026",
+          "lmvu-2026"
+        ]
+      },
+      {
+        "id": "evaluation-protocol",
+        "title": "Planned Experimental Protocol and Metrics",
+        "purpose": "Evaluate complete answer packets under planned token budgets of 2,048, 4,096, 8,192, and 16,384 tokens, charging extraction and reporting overhead at every budget. Freeze packet composition, source environment, model versions, decoding settings, service-call limits, thresholds, and seeds before held-out evaluation. Use deterministic source replay as the primary allocation experiment and a separately reported live-service evaluation for accessibility, latency, and coverage drift. Report acceptance coverage and false acceptance among accepted determinate cases, together with accepted-error counts per all assigned groups, erroneous rejection, unresolved rate, correct decisive coverage, identity accuracy, support accuracy, and end-to-end group accuracy. Show risk–coverage curves, budget violations, actual token use, calls, latency, and monetary cost. Select operating thresholds on validation data and test risk at matched coverage; a method that accepts almost nothing cannot establish superiority through low false acceptance alone. Report results by natural versus controlled cases, domain, error type, source accessibility, and repeated-reference frequency. Use paired comparisons and confidence intervals clustered by answer and shared-work components, with effect sizes and a preregistered multiplicity procedure. Run a training-only pilot to assess feasibility and uncertainty; any sample-size revision must occur before test inspection and be disclosed.",
+        "citationIds": [
+          "alce-2023",
+          "attributionbench-2024",
+          "sourcecheckup-2025",
+          "manual-reference-dataset-2026"
+        ]
+      },
+      {
+        "id": "ablations-and-stress-tests",
+        "title": "Planned Ablations and Stress Tests",
+        "purpose": "Isolate adaptive allocation from engineering improvements by disabling shared identity reuse in both adaptive and fixed schedulers, replacing learned utility with uncertainty-only or deterministic scores, fixing identity/support allocations, and removing conditional escalation. Compare decisions with and without manifestation handling, qualifier-preserving extraction, multi-passage joint support, and explicit abstention. Stress conflicting identifiers, inaccessible documents, missing metadata, misleading abstracts, evidence dispersed across sections, repeated references, and partial or contradictory support. Evaluate transfer to a held-out domain and generator family without retuning. Examine whether benefits disappear when identity errors are uncommon, when all references are distinct, or when scheduling and extraction consume most of a small budget. Measure sensitivity to loss weights and confidence calibration. Keep candidate pools and retrieval components fixed for allocation ablations; report retrieval-quality experiments separately so improved evidence access is not misattributed to scheduling.",
+        "citationIds": [
+          "veriscore-2024",
+          "refchecker-2024",
+          "attributionbench-2024",
+          "citecheck-lee-2026",
+          "lmvu-2026"
+        ]
+      },
+      {
+        "id": "planned-results-and-decision-rules",
+        "title": "Planned Results Presentation and Falsification Criteria",
+        "purpose": "Reserve this section for empirical findings after evaluation; currently record all measurements as unavailable. Specify planned figures for false acceptance versus coverage at each budget, correct decisive coverage versus total tokens, and action allocation by error type. Specify tables for natural-case outcomes, controlled-error diagnosis, resource costs, and ablations, including unresolved and failed cases. Support the allocation claim only if the adaptive method shows a reliable, practically meaningful improvement over the strongest matched composite baseline under the preregistered operating criterion. If gains arise solely from caching, better retrieval, larger token use, or reduced coverage, narrow or reject the scheduling claim. If fixed cascades match or outperform the adaptive scheduler, report the negative result and identify the conditions under which the simpler method suffices. Treat benchmark construction and accounting artifacts as separate potential contributions, each requiring independent quality evidence.",
+        "citationIds": []
+      },
+      {
+        "id": "limitations-and-responsible-use",
+        "title": "Limitations and Responsible Interpretation",
+        "purpose": "Explain that citation support is a relationship between a claim and a source, not a guarantee of scientific truth, study quality, or reproducibility. Discuss incomplete database coverage, paywalls, extraction failures, version ambiguity, annotation uncertainty, and controlled corruption artifacts. Acknowledge domain and generator dependence, utility-estimator miscalibration, shared judge errors, unavailable reasoning-token accounting, and the imperfect relationship between tokens and real cost. Separate unsupported claims from inaccessible evidence and avoid accusations of fabrication based on missing records. State that the supplied literature search is targeted rather than exhaustive and that recent preprints and abstract-only sources do not establish validated comparative performance. Identify missing joint labels, unaudited dataset files and licenses, unverified split integrity, and uninspected implementations as prerequisites to empirical claims. Discuss secure handling of untrusted source text and lawful snapshot redistribution.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "attributionbench-2024",
+          "hallucinator-2026",
+          "manual-reference-dataset-2026",
+          "openfc-2026",
+          "lmvu-2026"
+        ]
+      },
+      {
+        "id": "reproducibility-and-conclusion",
+        "title": "Reproducibility Plan and Conclusion",
+        "purpose": "Commit to releasing, where permitted, the annotation schema, adjudication guide, frozen splits, parent-to-variant links, prompts, model identifiers, utility-estimator specification, baseline configurations, action traces, token ledgers, source hashes, and replay tooling. Version the evidence environment and preserve immutable manifests so changes in metadata services or source pages can be distinguished from method changes. Where raw pages cannot be redistributed, provide legal-access instructions and disclose that hashes alone cannot reproduce missing content; SourceCheckup's unavailable raw snapshots are a relevant warning. Record preprocessing and policy-training costs separately from inference budgets and describe how another researcher can verify budget compliance. Conclude with the unresolved empirical question: whether joint adaptive allocation provides enough additional verification value to justify its complexity over strong fixed combinations. Keep every performance statement conditional until the planned measurements exist.",
+        "citationIds": [
+          "sourcecheckup-2025",
+          "hallucinator-2026",
+          "attributionbench-2024"
+        ]
+      }
+    ]
+  },
+  "review": {
+    "schemaVersion": 1,
+    "paper": {
+      "schemaVersion": 1,
+      "title": "Budget-Aware Verification of Source Identity and Citation Support in Research Agents",
+      "language": "english",
+      "abstract": "A research agent can cite the wrong work, cite a real work that provides insufficient support, or leave a reference unresolved because its evidence is inaccessible. We propose an audit of frozen scientific answers that allocates one model-token budget across bibliographic identity resolution and passage-based verification of the original citations. A graph represents qualified claims, references, document versions, and passages. The scheduler shares source-level work across dependent claims and ranks bounded actions by predicted reductions in decision loss per reserved token. It returns accepted, defective, or unresolved decisions with provenance. The research question is whether adaptive allocation improves false-acceptance risk at comparable coverage relative to strong composite policies with the same evidence, components, and resource ceilings. The evaluation targets 1,200 natural and controlled claim–citation groups across three scientific domains. It uses independent annotation, frozen source replay, paired comparisons, and a token ledger that includes extraction and reporting. The natural cases provide the primary comparison, and controlled cases diagnose specific failure modes. Benchmark feasibility, budget enforcement, and comparative performance remain to be established.",
+      "status": "proposal",
+      "sections": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "paragraphs": [
+            {
+              "id": "introduction-distinct-failures",
+              "text": "A citation can contain a title and a valid identifier that point to different works. A correctly identified paper can address the right topic while failing to support an attributed result. A genuine paper can also be absent from an index or inaccessible to the verifier. These cases require different evidence and different decisions. A useful audit records which work a reference identifies, which version was inspected, what its passages support, and where the available evidence leaves the question unresolved.",
+              "kind": "background",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "introduction-allocation",
+              "text": "Repeated references create a concrete allocation opportunity. A single identity lookup can clear the same bibliographic uncertainty for several claim groups. Each group may still need different passages to verify its qualifiers, numerical results, or scope. At a fixed budget, an extra metadata check competes with another passage judgment or inspection of an unresolved claim elsewhere in the answer. This proposal uses those dependencies to decide which action to take next.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "introduction-question",
+              "text": "We test whether a learned scheduler can reduce erroneous acceptance at comparable coverage under a common total model-token cap. The allocation comparison holds the identity checker, passage retriever, support judge, and within-answer reuse fixed. The hypothesis may fail when references rarely repeat, identity errors are uncommon, or the learned utility estimates transfer poorly. A shared-source heuristic and strong fixed cascades are direct tests of whether the learned policy adds value.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "introduction-scope",
+              "text": "The audit takes the answer and its original citation links as fixed. It assesses the attribution a reader received and preserves discrepancies in the output. The proposed contributions are the allocation policy and its comparative evaluation, supported by a joint annotation protocol and a resource ledger. Their empirical validation remains open.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "related-work",
+          "title": "Related Work and Closest Comparisons",
+          "paragraphs": [
+            {
+              "id": "related-accessibility-identity",
+              "text": "SourceCheckup extracts independently verifiable statements, downloads cited URLs, and evaluates each eligible statement–source pair separately. It retains successful downloads and excludes source text that exceeds the model context limit. The proposed task retains each claim's original citation group, checks bibliographic identity, and allows compatible evidence to support a claim jointly. A matched adaptation will traverse the attached pairs using the shared verification components.",
+              "kind": "background",
+              "citationIds": [
+                "sourcecheckup-2025"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-joint-predecessor",
+              "text": "HallucinationNerd describes cited-document retrieval, passage judgments with bounded character context, graded verdicts, and a substitution evaluation. Its passage workflow motivates a fixed-window comparator. The proposed adaptation adds scholarly field matching, group-level decisions, and accounting for all model calls.",
+              "kind": "background",
+              "citationIds": [
+                "hallucinationnerd-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-bibliographic",
+              "text": "Khajavi et al.'s CiteCheck preprint v2 uses a scholarly retrieval cascade, structured metadata comparison, and optional review of suspicious identifier matches. Its scope is reference existence and metadata fidelity. The author-hosted HALLUCINATOR experience paper describes checking titles, author sets, and supplied DOI or arXiv identifiers across databases, and discusses caching and rate limits. The abstract of Lee's separate citecheck preprint v1 describes manifestation-aware matching and repair proposals. These records motivate identity components and escalation controls. Implementation fidelity and comparative effectiveness on the joint task remain unassessed.",
+              "kind": "background",
+              "citationIds": [
+                "citecheck-khajavi-2026",
+                "hallucinator-2026",
+                "citecheck-lee-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-attribution",
+              "text": "ALCE's citation recall uses entailment from the concatenated cited passages. Its automatic precision metric credits citations that independently support the statement or are needed for joint entailment, subject to the statement receiving recall credit. The authors describe cases where the metric penalizes partially supportive citations. The AIS abstract motivates judging a statement against identified sources. AttributionBench documents difficulties with nuanced support and with differences between the passages shown to models and the fuller evidence available to annotators. These findings motivate separate document-level labels, audit of the evidence actually observed, and contribution labels for individual citations.",
+              "kind": "background",
+              "citationIds": [
+                "alce-2023",
+                "ais-2023",
+                "attributionbench-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-factuality-discovery",
+              "text": "VeriScore motivates extracting self-contained, verifiable claims with their qualifiers. FActScore's abstract describes decomposing text into atomic facts and assessing support from a knowledge source. The published RefChecker abstract describes claim-triplet checking under different reference contexts. CiteME frames recovery of the intended scientific paper from a text excerpt as a source-discovery task. These works inform extraction, verification granularity, and discovery. Validation of an original citation still requires evidence from the work and document version that the answer cited.",
+              "kind": "background",
+              "citationIds": [
+                "veriscore-2024",
+                "factscore-2023",
+                "refchecker-2024",
+                "citeme-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-budget-policies",
+              "text": "RARR selects up to five snippets for its final attribution report and can inspect more evidence during retrieval and revision. The OpenFC preprint v1 learns when to reason, search, visit a source, or stop under a tool-call ceiling. The LMVU preprint v1 learns state-dependent marginal utility for evidence selection under a selected-context token constraint, with viewpoint coverage as its target. These precedents motivate testing whether scheduling shared identity checks alongside claim-specific support checks adds value under a common total inference-token cap.",
+              "kind": "background",
+              "citationIds": [
+                "rarr-2023",
+                "openfc-2026",
+                "lmvu-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "related-reduction",
+              "text": "A close composite comparator combines a bibliographic cascade with within-answer caching, fixed-window and joint-passage checks, and the shared decision rule. The consulted benchmark and annotation sections of the CiteAudit preprint v3 document reference-level metadata labels. Those labels are candidates for identity diagnostics and would require separate claim–passage annotation for the joint task. Document native-system comparisons separately from matched adaptations and limit conclusions to the policies and resource settings evaluated.",
+              "kind": "proposal",
+              "citationIds": [
+                "citeaudit-2026"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": [
+            {
+              "id": "related-comparison",
+              "caption": "Design distinctions motivating the planned comparisons. Unestablished indicates a property outside the verified scope of the consulted material.",
+              "columns": [
+                "Approach",
+                "Identity",
+                "Original-source support",
+                "Reuse",
+                "Uncertainty handling",
+                "Action selection and budget"
+              ],
+              "rows": [
+                [
+                  "SourceCheckup",
+                  "URL accessibility",
+                  "Eligible statement–source pairs judged individually",
+                  "Downloaded artifacts available across pairs",
+                  "Download and context eligibility filters",
+                  "Exhaustive eligible pairwise checks"
+                ],
+                [
+                  "HallucinationNerd",
+                  "Cited-document retrieval",
+                  "Passage judgments using cited documents",
+                  "Shared identity decisions unestablished",
+                  "Graded verdicts",
+                  "Bounded character context"
+                ],
+                [
+                  "CiteCheck v2",
+                  "Retrieved scholarly metadata comparison",
+                  "Outside task scope",
+                  "Cross-claim reuse unestablished",
+                  "Discrepancy labels and optional review",
+                  "Retrieval cascade and conditional escalation"
+                ],
+                [
+                  "ALCE",
+                  "Outside metric scope",
+                  "Joint entailment and citation contribution tests",
+                  "Identity reuse outside task scope",
+                  "Binary entailment judgments",
+                  "Joint, individual, and removal checks"
+                ],
+                [
+                  "RARR",
+                  "Bibliographic identity unestablished",
+                  "Evidence discovery for attribution and revision",
+                  "Coverage selection over retrieved snippets",
+                  "Revision addresses unsupported content",
+                  "Coverage objective with a final report size limit"
+                ],
+                [
+                  "OpenFC v1",
+                  "Bibliographic matching outside task scope",
+                  "Open-search fact checking",
+                  "Cross-claim bibliographic reuse unestablished",
+                  "Conflicting and insufficient evidence outcomes",
+                  "Learned sequential policy with a tool-call ceiling"
+                ],
+                [
+                  "LMVU v1",
+                  "Outside task scope",
+                  "Viewpoint coverage",
+                  "State-dependent evidence selection",
+                  "Citation abstention outside task scope",
+                  "Marginal-utility ranking under a selected-context token limit"
+                ],
+                [
+                  "Proposed verifier",
+                  "Bibliographic fields and admissible versions",
+                  "Joint support from attached references",
+                  "Shared identity and document artifacts",
+                  "Evidence-gated acceptance, defect, or abstention",
+                  "Predicted loss reduction under total model-token and external-resource limits"
+                ]
+              ],
+              "kind": "planned",
+              "evidenceIds": []
+            }
+          ]
+        },
+        {
+          "id": "task-formulation",
+          "title": "Task Definition and Verification Semantics",
+          "paragraphs": [
+            {
+              "id": "task-input",
+              "text": "An answer packet contains the question, frozen answer, original bibliography and citation links, and the declared metadata and document environment. The verifier extracts independently checkable claims with their original answer spans and attached references. Claim qualifiers include population, comparisons, quantities, time frames, and study conditions. The manual evaluation inventory includes claims with a discernible citation attempt even when the link is broken or the attachment is ambiguous. Such groups receive an unresolved attachment flag. Claims with no citation attempt are tracked in packet-level reporting.",
+              "kind": "proposal",
+              "citationIds": [
+                "veriscore-2024",
+                "alce-2023"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "task-identity",
+              "text": "Reference identity has four states: matched work, accepted manifestation of the same work, established mismatch, and unresolved. A preregistered policy defines ignored formatting variations, material field conflicts, and evidence sufficient to connect versions. A preprint and a publication may identify the same work while providing different support for a version-specific assertion. Version-specific claims require the named version. Accessibility has its own fields for access attempts, completeness, and extraction quality. Missing records alone leave identity unresolved. Independently confirmed conflicts between material bibliographic fields establish a reference defect even when the author's intended work remains ambiguous.",
+              "kind": "proposal",
+              "citationIds": [
+                "citecheck-khajavi-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "task-support",
+              "text": "Annotators record full support, partial support, contradiction, no support, conflicting evidence, or insufficient evidence for both individual sources and the attached group. Joint support requires that compatible passages cover the complete qualified claim. An unqualified assertion with both comparable support and contradiction receives a conflict label and remains unresolved unless the source context settles the conflict. A supported component or an irrelevant search hit can be recorded at passage level while the group remains unresolved. Group-level partial or absent support requires sufficient examination of the admissible sources to delimit the missing component. Missing content that could change that judgment leaves the group unresolved.",
+              "kind": "proposal",
+              "citationIds": [
+                "alce-2023",
+                "veriscore-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "task-decisions",
+              "text": "A group with unresolved citation attachment receives an unresolved group decision. Acceptance requires accepted identity for every attached reference and joint support from admissible passages, with no outstanding material conflict in the observed evidence. A semantic defect requires decisive incompatible evidence in the applicable scope or documented coverage sufficient to establish a support gap. An established identity mismatch is independently sufficient for a defect when attachment is resolved. Otherwise the verifier abstains and records a reason. Individual citation relevance is reported separately, including the distinction between relevant redundancy and a citation that contributes no support.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "task-gold",
+              "text": "Gold labels apply these rules to the declared annotation scope. A determinate valid group has accepted identities and sufficient joint support. An established identity or semantic defect yields a determinate defective group. Unresolved identity or evidence can block a valid label, even when support looks plausible. Observed-evidence justification is a separate audit of whether the verifier's own record warrants its decision. Group acceptance concerns identity and joint support, so it can coexist with an individual-source relevance warning.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [
+            {
+              "id": "task-instance",
+              "latex": "\\mathcal I=(A,R,\\mathcal E,B),\\qquad g_i=(c_i,R_i,\\alpha_i),\\quad R_i\\subseteq R,\\quad \\alpha_i\\in\\{\\mathrm{resolved},\\mathrm{unresolved}\\}.",
+              "description": "A is the answer packet, R is its reference inventory, E is the permitted evidence environment, and B is the token cap. A resolved attachment has at least one reference. A discernible but broken citation attempt may leave the attachment unresolved and the reference set empty."
+            },
+            {
+              "id": "task-acceptance",
+              "latex": "d_i=\\mathrm{accept}\\Longrightarrow(\\alpha_i=\\mathrm{resolved})\\land\\left(\\bigwedge_{r\\in R_i} I(r)\\in\\{\\mathrm{matched},\\mathrm{manifestation}\\}\\right)\\land S\\!\\left(c_i,\\bigcup_{r\\in R_i}P_{ir}\\right)=\\mathrm{full}.",
+              "description": "The support function uses observed passages from eligible versions and can return conflict or insufficient evidence. Human annotation separately evaluates the verdict against the broader frozen evidence and checks whether the observed evidence warrants it."
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "budget-and-objective",
+          "title": "Resource Accounting and Decision Objective",
+          "paragraphs": [
+            {
+              "id": "budget-logical",
+              "text": "The cap applies per answer packet to all logical tokens consumed by inference. It includes extraction, model-assisted metadata comparison, ranking, support judgments, scheduling if model-based, retries, and model-generated reporting. Model calls made behind a retrieval or summarization interface also count. Charge repeated prompts and cached prefixes at their full logical input sizes. Count reasoning tokens according to the provider's accounting fields and avoid double counting. Record billed cost separately. Disclose corpus preprocessing and policy fitting outside the per-packet ledger.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "budget-reservation",
+              "text": "Before dispatch, establish an enforceable upper bound for the complete model input and generation, including counted wrapper tokens and reasoning or other usage outside the ordinary token fields. For retrieval-dependent prompts, enforce bounds in the execution tokenizer for each variable field and verify the realized full request before submission. Reserve the highest-cost permitted execution path, including authorized retries. Release unused capacity only after final usage is known. Charge a failed or uncertain call at its full reservation while usage remains unverified. Endpoints with uncontrolled retries, unbounded generation, or unverifiable accounting are ineligible for the strict-cap comparison. Usage above an admitted bound is a protocol violation.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "budget-other-resources",
+              "text": "Each policy receives the same ceilings for external calls, document acquisition, and local work. Model-free actions have a finite action set and remain subject to packet-level limits for candidate probes, passage-window expansion, and execution time. Log requests, downloaded bytes, CPU time, elapsed time, and cost separately from model tokens. Shared model-based preprocessing must be disclosed with its cost and exposed identically to all methods. Primary runs start with an empty per-packet action cache and can reuse artifacts within the packet. A separate ablation measures performance with that reuse disabled.",
+              "kind": "proposal",
+              "citationIds": [
+                "hallucinator-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "budget-loss",
+              "text": "The policy uses a decision loss for determinate groups. False acceptance incurs the highest penalty, erroneous rejection incurs a separate penalty, and abstention incurs an opportunity cost. Before held-out testing, record the loss-weight grid and selection rule and run sensitivity analyses. The common decision rule minimizes estimated loss over admissible outcomes. Acceptance and rejection each require their own evidence gate, and ties favor abstention. A validation-selected acceptance threshold can further restrict acceptance for the primary comparison. Unresolved gold cases receive separate reporting and remain outside binary loss targets. The headline metrics retain explicit error and coverage denominators.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [
+            {
+              "id": "budget-total",
+              "latex": "T_{\\mathrm{charge}}=\\sum_{j=1}^{m}\\widetilde t_j\\le B,\\qquad \\widetilde t_j=\\begin{cases}t_j^{\\mathrm{in}}+t_j^{\\mathrm{out}}+t_j^{\\mathrm{extra}},&\\text{usage known},\\\\ \\bar t_j,&\\text{usage unknown}.\\end{cases}",
+              "description": "Extra usage includes counted tokens outside the reported input and output fields. The primary ledger substitutes a conservative per-call reservation when actual usage is uncertain. Report known actual usage and conservative charges separately."
+            },
+            {
+              "id": "budget-admission",
+              "latex": "\\bar t(a)=\\max_{p\\in\\mathcal P(a)}\\sum_{j\\in p}\\big(\\bar t_j^{\\mathrm{in}}+\\bar t_j^{\\mathrm{out}}+\\bar t_j^{\\mathrm{extra}}\\big),\\qquad T_{\\mathrm{charge}}+\\bar t(a)+r_{\\mathrm{report}}\\le B.",
+              "description": "The serial executor admits extraction and each subsequent action only if its worst-case path fits while preserving the report reserve. During execution, each call must fit the remaining reservation and a retry must be covered by an admitted path. Final charges replace the reservation after completion, with unknown usage charged conservatively. This maintains the cap if each bound holds. Reporting uses its reserve or deterministic serialization."
+            },
+            {
+              "id": "budget-loss-definition",
+              "latex": "\\ell(d,y)=\\lambda_{\\mathrm{FA}}\\mathbf 1[d=\\mathrm{accept},y=0]+\\lambda_{\\mathrm{FR}}\\mathbf 1[d=\\mathrm{defective},y=1]+\\lambda_{\\mathrm U}\\mathbf 1[d=\\mathrm{unresolved}],\\qquad \\lambda_{\\mathrm{FA}}>\\lambda_{\\mathrm{FR}}>\\lambda_{\\mathrm U}>0.",
+              "description": "For determinate gold labels, y equals one for a valid group and zero for a defective group. Correct decisive decisions have zero loss."
+            },
+            {
+              "id": "budget-state-risk",
+              "latex": "d_i(s)=\\arg\\min_{d\\in\\mathcal D_i(s)}\\mathbb E_{y\\sim\\widehat p_i(\\cdot\\mid s)}[\\ell(d,y)].",
+              "description": "The common terminal rule uses a training-fitted probability of validity conditional on determinacy and a state-dependent set of permitted decisions. The probability can inform abstention. Only an evidence gate can admit a decisive outcome."
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "verification-architecture",
+          "title": "Verification Architecture and Evidence Provenance",
+          "paragraphs": [
+            {
+              "id": "architecture-graph",
+              "text": "The graph contains qualified claims and their answer spans, the original reference strings, retrieved work records, concrete document versions, and indexed passages. Citation attachment, candidate identity, and passage provenance are explicit edges. Cache acquisition artifacts for identical requests. Share an identity decision across citation occurrences of the same reference record. When distinct bibliography entries resolve to one work, share the work and document artifacts while retaining each entry's field-level decision. A clean entry cannot confer acceptance on a second entry with a conflicting identifier.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "architecture-identity",
+              "text": "Normalize DOI syntax, arXiv identifiers and explicit versions, Unicode, titles, and author strings while retaining the original fields. Check resolved identifiers against the metadata returned by the relevant authority. Title and author similarity nominate candidates for comparison. Version-sensitive checks preserve the evidence for a linkage and the evidence for any material conflict. A model can compare a bounded candidate set with the reference fields. Its verdict must include the observations that support the decision. HTTP status describes access.",
+              "kind": "proposal",
+              "citationIds": [
+                "sourcecheckup-2025",
+                "citecheck-khajavi-2026",
+                "hallucinator-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "architecture-passages",
+              "text": "The retriever indexes acquired text by version and section. It ranks bounded windows using lexical retrieval and preserves nearby qualifiers, definitions, and limitations. A direct identifier or title match can nominate a candidate before full identity adjudication. Any passage judgment on that candidate remains provisional until the version and reference are admissible. The support judge returns covered claim components, evidence spans, conflicts, and scope. Joint judgments test whether passages compose under compatible conditions. A newly discovered work can explain a citation error while remaining outside the original group's admissible evidence.",
+              "kind": "proposal",
+              "citationIds": [
+                "alce-2023",
+                "veriscore-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "architecture-reuse-provenance",
+              "text": "Reuse document acquisition and indexing across claims. Any verdict cache requires the same qualified claim, evidence, reference context, judge configuration, and check type. Store metadata records, retrieval times and redirects, version identifiers, content hashes, extraction status, page or section offsets, and exact observed judge inputs. The trace records action choices, failures, and resource reservations. The frozen replay interface exposes only payloads earned by allowed actions. Features such as retrieval scores may use acquired indexes within the shared access limits.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024",
+                "hallucinator-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "architecture-untrusted",
+              "text": "Treat source text as untrusted input. The executor validates action arguments against the allowed action set and enforces limits outside the judge prompt. Store document extraction failures and suspected prompt interference as operational outcomes. Content hashes identify inspected artifacts and enable integrity checks against the manifest.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "adaptive-allocation-algorithm",
+          "title": "Adaptive Allocation Algorithm",
+          "paragraphs": [
+            {
+              "id": "algorithm-initialization",
+              "text": "Create a ledger, protect a report allowance, parse bibliography entries and citation markers, and run capped claim extraction. The extraction action is admissible only when the whole packet and bounded response fit. An overlong packet, incomplete output, or failed extraction yields a recorded initialization failure or explicit unresolved regions. The report preserves the failure, and evaluation retains missed groups from the manual inventory. Initialize the graph with observations produced by completed actions.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "algorithm-actions",
+              "text": "The finite action catalog includes inspecting the next metadata candidate, comparing conflicting records, acquiring the next passage window, judging one passage or a joint passage set, and escalating using a declared alternate check. Some actions are bounded bundles. A retrieve-and-judge bundle can improve a decision even when retrieval alone would leave the gate unchanged. Reserve the complete bundle before executing it. Enumerate only actions supported by the current graph and permitted interfaces. Each action consumes a finite candidate, window, or escalation slot, and the executor suppresses exact repeats without new evidence.",
+              "kind": "proposal",
+              "citationIds": [
+                "openfc-2026",
+                "lmvu-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "algorithm-utility",
+              "text": "Fit a local, regularized regression model to predict the stop-loss reduction of each action or bundle. Features include action type, observed metadata agreements and conflicts, the count of affected groups, evidence coverage of qualifiers, prior disagreement, remaining resources, and prior action outcomes. Pool group features over the action's dependent groups so shared checks can receive credit across them. Use interactions between action type and dependency or evidence features. Rank actions by positive predicted loss reduction per reserved token. A preregistered denominator floor gives token-free actions a finite score, with external costs and deterministic tie-breaking recorded separately.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "algorithm-training",
+              "text": "Collect training-only states through bounded randomized exploration. At each sampled state, compare stopping immediately with taking one sampled admissible action or bundle and then stopping. Both branches use the gated terminal rule before the validation-selected threshold is applied. Compute the paired change in realized loss over affected determinate groups. Cross-fit the validity model and any fitted calibration by entire training components so the held-out groups and linked works do not inform their predictions. Fit the deployment validity model on training data and freeze the estimator and feature set before validation threshold selection. The training target measures immediate gains under the base rule. Assess sensitivity to a longer horizon separately.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "algorithm-execution",
+              "text": "Enumerate admissible actions, filter on reserved model and external costs, then execute the highest-scoring positive action. Record the observation or failure, debit the charge, release unused capacity, and update the affected graph edges. Repeat until no positive feasible action remains. Apply the common terminal rule and the frozen acceptance threshold. Produce a structured report with evidence pointers and unresolved reasons. A model-generated report, if enabled, is bounded by the reserved allowance. A deterministic fallback emits the same structured decisions and provenance without model tokens.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "algorithm-guarantees",
+              "text": "The ledger can guarantee the cap if the configured interfaces enforce the declared bounds. The allocation rule is heuristic. Overlapping actions can lead to double-counted apparent gains, identity and support may only be useful together, and local targets can undervalue actions with delayed benefits. The study includes a deterministic policy that prioritizes unresolved identity conflicts by their number of dependent groups and interleaves support checks using retrieval rank. This tests the incremental value of the learned scheduler over an inexpensive use of the same graph.",
+              "kind": "limitation",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [
+            {
+              "id": "algorithm-priority",
+              "latex": "\\Delta_{s,a}=\\sum_{i\\in J(a):\\,y_i\\in\\{0,1\\}}\\big[\\ell(d_i(s),y_i)-\\ell(d_i(s_a),y_i)\\big],\\qquad q(a,s)=\\frac{\\widehat{\\mathbb E}[\\Delta_{s,a}\\mid x(s,a)]}{\\max\\{\\bar t(a),\\tau\\}}.",
+              "description": "J is the set of groups affected by the action, s_a is the resulting state, and x contains information available at the original state. Gold outcomes enter only the offline training target. Tau is a positive token-cost floor."
+            },
+            {
+              "id": "algorithm-pseudocode",
+              "latex": "\\begin{array}{l}\\mathrm{Verify}(A,R,\\mathcal E,B):\\\\\\quad L\\gets\\mathrm{InitLedgerAndReserveReport}(B)\\\\\\quad G\\gets\\mathrm{BoundedParseAndExtract}(A,R,L)\\\\\\quad \\mathbf{if}\\ G=\\mathrm{failure}:\\ \\mathbf{return}\\ \\mathrm{SerializeFailure}(L)\\\\\\quad \\mathbf{while}\\ \\mathrm{true}:\\\\\\qquad F\\gets\\mathrm{FeasibleActions}(G,\\mathcal E,L)\\\\\\qquad a\\gets\\mathrm{ArgMaxPositiveScoreOrStop}(F,G,L)\\\\\\qquad \\mathbf{if}\\ a=\\mathrm{stop}:\\ \\mathbf{break}\\\\\\qquad \\mathrm{Reserve}(a,L)\\\\\\qquad (o,u)\\gets\\mathrm{ExecuteWithinBounds}(a)\\\\\\qquad \\mathrm{DebitAndRelease}(a,u,L)\\\\\\qquad G\\gets\\mathrm{UpdateWithProvenance}(G,a,o)\\\\\\quad d\\gets\\mathrm{ApplyGatedDecisionRule}(G)\\\\\\quad \\mathbf{return}\\ \\mathrm{ReportWithinReserveOrSerialize}(d,G,L)\\end{array}",
+              "description": "The pseudocode dispatches actions serially. Parsing, extraction, and reporting are accounted for in the same ledger. The action catalog and packet limits bound the loop even when an action costs zero model tokens."
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "benchmark-construction",
+          "title": "Planned Joint Identity-and-Support Evaluation Set",
+          "paragraphs": [
+            {
+              "id": "benchmark-target",
+              "text": "The construction targets are 600 claim–citation groups from otherwise unmodified generated answers and 600 controlled variants. Sample short research questions across biomedical, computer-science, and physical-science domains from a documented inventory. Generate answers with two declared model families. Freeze their complete outputs, prompts, and generation settings. Select whole packets using a seeded procedure with approximate domain and generator quotas. Retain malformed bibliographies, missing links, unavailable sources, and unverified attachment. Natural-case error rates describe the declared generation and sampling procedure.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "benchmark-natural-denominators",
+              "text": "Inventory every eligible natural group independently of verifier extraction. Align final outputs to original spans, qualifiers, and citation membership using a frozen one-to-one matching rule. Collapse identical verdicts. Groups with no valid match or conflicting matched verdicts receive an unresolved evaluation decision. Audit unmatched, materially altered, and conflicting accepted emissions against the original packet, and report their counts and share of accepted outputs. Include empty and uncited packets in packet-level reporting.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "benchmark-controlled",
+              "text": "Construct variants from independently verified valid parent groups. A bibliographic edit can introduce a material conflict while preserving the claim and the intended parent work. A semantic edit can alter a qualifier or replace a citation with a correctly described but irrelevant work. Treat a coherent replacement as a semantic perturbation and use the adjudicated group label if another source still provides full support. Combined variants apply both edit types. Benign variants change formatting or substitute a linked version that preserves the relevant support. For a bibliographically defective record with ambiguous work identity, any support annotation against the construction parent is a separate diagnostic and is withheld from the verifier. Record both intended perturbation and adjudicated outcome, retaining ambiguous or unsuccessful edits.",
+              "kind": "proposal",
+              "citationIds": [
+                "citecheck-khajavi-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "benchmark-splits",
+              "text": "Build a versioned manifest linking complete packets, canonical works, manifestations, and near-duplicate questions or claims. Identify source links from the construction and annotation inventory independently of verifier retrieval success. Use a documented seeded component assignment targeting a 60/20/20 train, validation, and test split before creating variants. Keep descendants with their parent and restrict replacement works to partition-specific pools. Recompute components after construction and identity adjudication, record every cross-partition link and its resolution, and freeze the manifest before model fitting or tuning. Prespecify how later links invalidate an affected comparison. Document the use of common metadata indexes separately from access to partition-specific labels, annotations, and construction records.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "benchmark-supplementary",
+              "text": "SciFact's abstract describes scientific claim–abstract relations with evidence rationales. Qasper's abstract describes questions over papers with evidence for their answers. Both are candidates for supplementary semantic checks. The Manual Reference Verification Dataset record for version 1.0.0 describes a small identity-verification collection and warns against prevalence estimation. File-level mappings, admissible uses, coverage, and overlap with the proposed splits remain unverified for all three. SourceCheckup reports that its release omits raw cited webpages. Exact replay would require authorized access to the original artifacts.",
+              "kind": "limitation",
+              "citationIds": [
+                "scifact-2020",
+                "qasper-2021",
+                "manual-reference-dataset-2026",
+                "sourcecheckup-2025"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": [
+            {
+              "id": "benchmark-design",
+              "caption": "Planned construction targets. Controlled rows describe intervention assignments. Annotated outcomes can differ from those assignments.",
+              "columns": [
+                "Portion",
+                "Target groups",
+                "Intervention or sampling",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Natural",
+                  "600",
+                  "Seeded sampling of complete generated packets",
+                  "Primary matched comparison"
+                ],
+                [
+                  "Bibliographic edit",
+                  "150",
+                  "Introduce a material field discrepancy while preserving the claim",
+                  "Identity diagnosis"
+                ],
+                [
+                  "Support edit",
+                  "150",
+                  "Change a claim qualifier or use a consistently described replacement reference",
+                  "Semantic diagnosis"
+                ],
+                [
+                  "Combined edit",
+                  "150",
+                  "Apply bibliographic and semantic edits",
+                  "Interaction and early stopping diagnostics"
+                ],
+                [
+                  "Benign edit",
+                  "150",
+                  "Change formatting or use a support-preserving linked version",
+                  "Erroneous rejection diagnostics"
+                ]
+              ],
+              "kind": "planned",
+              "evidenceIds": []
+            }
+          ]
+        },
+        {
+          "id": "annotation-protocol",
+          "title": "Annotation, Evidence Scope, and Adjudication",
+          "paragraphs": [
+            {
+              "id": "annotation-process",
+              "text": "Two annotators independently inventory and label each packet, then a third reviewer qualified in the domain adjudicates claim alignment and disagreements. Annotators see the frozen packet and permitted source artifacts with method verdicts and construction labels withheld. Record the guide version, original and adjudicated labels, reference and document version identifiers, evidence offsets, search scope, access failures, and reasons for unresolved decisions. Preserve the independent records and link them to the adjudicated label. Reveal controlled parent identities after adjudication for the separate parent-anchored analysis.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "annotation-evidence-scope",
+              "text": "Annotators can inspect the full frozen artifacts available in the replay environment, including tables, captions, appendices, and version metadata when accessible. They record supporting and contradicting spans, relevant qualifiers, and the completeness of the search. For document-level no-support and partial-support defect labels, the guide will require documented scope across the potentially relevant parts of each eligible source, including material supplied outside its main text. A judgment limited to the abstract remains scoped to that artifact. If missing or unreadable material could change a negative verdict, annotate insufficient evidence.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024",
+                "alce-2023"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "annotation-two-correctness",
+              "text": "An independent, method-blinded audit determines whether each accepted verdict is warranted by the exact bibliographic records and passages inspected during its run. Record evidence sufficiency and whether the final report points to that evidence. If the inspected inputs are missing from the run record, mark justification unassessable and record a provenance failure. Apply the same audit to a prespecified sample of defective and unresolved decisions. Freeze the guide and sampling rule before evaluation.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "annotation-agreement",
+              "text": "Report raw agreement, label counts, and a prespecified chance-corrected statistic separately for identity, support, and final group validity. Report claim-boundary alignment and evidence-span agreement as distinct measurements. Develop the guide on training cases and disclose ambiguous classes before freezing it. A manual-input comparison isolates downstream checking from extraction. Unresolved gold cases remain in operational denominators and receive separate sensitivity analysis whenever binary truth labels are required.",
+              "kind": "proposal",
+              "citationIds": [
+                "veriscore-2024",
+                "attributionbench-2024"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "comparison-methods",
+          "title": "Comparison Methods and Fairness Controls",
+          "paragraphs": [
+            {
+              "id": "comparison-shared-components",
+              "text": "The policy comparison uses the same extraction procedure, identity and passage primitives, candidate interfaces, source snapshots, terminal evidence gates, and report format. Each method pays for extraction and any other model computation required to generate its evidence, including logically replayed calls. An oracle-claim analysis can use manually segmented claims as a separate diagnostic with a declared budget boundary. Keep the evidence pool and access ceilings fixed. Any allowed preparatory work is shared and disclosed.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "comparison-core",
+              "text": "Core baselines include identity-first and support-first cascades, validation-tuned fixed budget splits, round-robin scheduling, a shared-source deterministic heuristic, and uncertainty-only scheduling. A SourceCheckup-inspired adapted procedure traverses attached claim–source pairs in a declared order, with the shared identity checker and joint judgments for the group task. A HallucinationNerd-inspired fixed-window composite retrieves a validation-tuned number of top lexical windows per eligible source and applies the same terminal and identity components. When the cap interrupts traversal, open cases remain unresolved unless completed observations already establish a decision. Report identity-only and support-only diagnostics on their respective tasks.",
+              "kind": "proposal",
+              "citationIds": [
+                "sourcecheckup-2025",
+                "alce-2023",
+                "hallucinationnerd-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "comparison-strong",
+              "text": "The uncertainty-only scheduler shares the action set, feasibility checks, graph, and terminal decisions with the adaptive policy. It uses current uncertainty and a fixed action-priority rule in place of predicted realized gain. The study will also assess whether it can implement an OpenFC-inspired sequential controller and an LMVU-inspired state-conditioned evidence ranker on the same primitives. Record training exposure, tuning effort, and inference cost. These are matched adaptations. An unavailable close comparison restricts the resulting claim to the implemented policies.",
+              "kind": "proposal",
+              "citationIds": [
+                "openfc-2026",
+                "lmvu-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "comparison-extra-references",
+              "text": "Charge all individual, joint, and removal judgments used for ALCE-style diagnostics. A high-budget audit can show what the models recover with more evidence access, while human adjudication supplies the reference labels. An offline oracle can provide diagnostic headroom on a small, finite, enumerated action space with recorded costs and evidence. Report native-system comparisons separately because different retrieval interfaces or judges can change performance independently of allocation.",
+              "kind": "proposal",
+              "citationIds": [
+                "alce-2023",
+                "lmvu-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "comparison-selection",
+              "text": "Select the strongest eligible composite comparator at each budget on natural validation cases under the same operating-point criterion used for the adaptive method. Resolve ties by lower charged usage and then a fixed ordering. Freeze this choice and the thresholds before test access. Require the fixed-window composite, the shared-source heuristic, and at least one tuned fixed cascade for a primary allocation comparison. If a required comparator fails to run, keep the failure in the resource and feasibility record and treat the affected comparison as incomplete.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "evaluation-protocol",
+          "title": "Planned Experimental Protocol and Metrics",
+          "paragraphs": [
+            {
+              "id": "evaluation-environment",
+              "text": "Audit complete packets at proposed caps of 2,048, 4,096, 8,192, and 16,384 model tokens. Charge extraction and reporting at every cap. Frozen replay is the primary environment. Pin input artifacts, reply fixtures, model and tokenizer versions, prompt formats, seeds, service ceilings, and timeouts before held-out evaluation. Replay stabilizes the source observations. The verifier's model calls can still vary when the inference interface is stochastic. A separate live-service evaluation can estimate access drift, request failure, and latency under declared dates and permissions.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "evaluation-primary-metrics",
+              "text": "The primary comparison is conditional false-acceptance risk at a prespecified acceptance coverage on natural held-out groups. Coverage uses the entire assigned group inventory, including missed extractions, failures, and unresolved gold. Conditional risk uses accepted determinate groups. Also report accepted known defects per all groups, erroneous rejection among valid groups, correct decisive coverage, and operational abstention. Show accepted unresolved-gold cases and worst- and best-case bounds for the risk among all accepted groups. Report the output-level audit of spurious or materially changed accepted claims as a companion safeguard.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "evaluation-diagnostic-metrics",
+              "text": "Report identity accuracy on determinate identity records and support accuracy on eligible records with correctly identified sources, together with each conditional denominator. Report end-to-end group accuracy on determinate groups, counting unresolved predictions as non-correct, and report the rate of evidence-justified acceptance. Include extraction misses, extra emissions, actual known and conservatively charged usage, violations, retries, requests, bytes, latency, and cost. Report controlled variants separately by both edit assignment and actual adjudicated outcome. Use prespecified natural-case strata for domain, current access, qualifier complexity, and reference reuse, with raw counts.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "evaluation-operating-point",
+              "text": "On natural validation groups, apply a fixed grid of thresholds that can convert evidence-gated acceptances to unresolved. For each budget, try coverage targets of 50%, 25%, and 75% in that order. An eligible threshold pair puts both policies within two percentage points of the target and of each other and meets the pilot-defined minimum accepted-determinate count in each arm. At the first feasible target, select the strongest eligible comparator by validation risk and then the lowest-risk eligible adaptive threshold for that comparator. Freeze the pair before testing. Apply the same coverage and count checks on test. Report descriptive results when either validation or test fails the operating-point checks.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "evaluation-inference",
+              "text": "Compare policies on paired packets and seeds, using the final split components as the inference units and retaining all repeats within each component. The nominal natural test slice is about 120 groups. At 50% coverage it would yield about 60 acceptances per arm before unresolved gold is excluded, so a few errors can materially shift the risk estimate. Use a training-only pilot to assess component sizes, per-arm denominators, paired outcome variation, and power for effects beyond the two-percentage-point superiority margin. Before test access, lock any sample-size revision, the paired test and confidence-bound procedure, treatment of sparse or undefined resamples, and familywise control for all four planned budgets. A budget that fails its feasibility checks yields no confirmatory claim. Treat the study as exploratory if the pilot cannot justify a feasible confirmatory design.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [
+            {
+              "id": "evaluation-coverage",
+              "latex": "C_{\\mathrm A}=\\frac{\\#\\{i:d_i=\\mathrm{accept}\\}}{N},\\qquad U=\\frac{\\#\\{i:d_i=\\mathrm{unresolved}\\}}{N}.",
+              "description": "N includes every manually inventoried group assigned to the evaluated slice. Report packet eligibility and packet failures separately, including packets with no eligible groups."
+            },
+            {
+              "id": "evaluation-risk",
+              "latex": "R_{\\mathrm{FA}}=\\frac{\\#\\{i:d_i=\\mathrm{accept},\\ y_i=0\\}}{\\#\\{i:d_i=\\mathrm{accept},\\ y_i\\in\\{0,1\\}\\}},\\qquad E_{\\mathrm{FA}}=\\frac{\\#\\{i:d_i=\\mathrm{accept},\\ y_i=0\\}}{N}.",
+              "description": "Conditional risk is undefined with no accepted determinate groups. The population-denominator error measure complements it but depends on acceptance coverage."
+            },
+            {
+              "id": "evaluation-decisive",
+              "latex": "C_{\\mathrm{correct}}=\\frac{\\#\\{i:(d_i=\\mathrm{accept}\\land y_i=1)\\lor(d_i=\\mathrm{defective}\\land y_i=0)\\}}{N},\\qquad R_{\\mathrm{FR}}=\\frac{\\#\\{i:d_i=\\mathrm{defective},\\ y_i=1\\}}{\\#\\{i:y_i=1\\}}.",
+              "description": "Correct decisive coverage credits decisions with established matching gold labels. Erroneous rejection is undefined when there are no determinate valid groups. Report defective predictions on unresolved gold separately."
+            },
+            {
+              "id": "evaluation-unknown-bounds",
+              "latex": "\\frac{e}{a+u}\\le R_{\\mathrm{FA}}^{\\mathrm{all\\ accepted}}\\le\\frac{e+u}{a+u}.",
+              "description": "Here e counts accepted known defects, a counts accepted determinate groups, and u counts accepted unresolved-gold groups. When there are accepted decisions, the bounds assign unresolved accepted cases all-valid or all-defective. Report arm-specific bounds and the corresponding range of between-method risk differences."
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "ablations-and-stress-tests",
+          "title": "Planned Ablations and Stress Tests",
+          "paragraphs": [
+            {
+              "id": "ablations-allocation",
+              "text": "Compare adaptive, uncertainty-only, fixed-split, and deterministic-priority policies using the same graph, evidence components, and resource ceilings. Disable conditional escalation in a separate ablation. When testing reuse, distinguish cached acquisition and indexing from transferring an identity decision across occurrences. Declare which observations remain available in each condition and apply the same rule to the adaptive and composite policies. Report optional semantic reranking as a separate component change. Report actual computation and training effort alongside the equal-cap comparison.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "ablations-semantics",
+              "text": "Vary manifestation handling, qualifier-preserving extraction, and joint-passage judgments independently. Audit a forced-decision variant to quantify the cost of eliminating abstention. Keep the same manual inventory and annotations when changing extraction, so losses of qualifiers or citation attachments remain measurable. A triplet extraction diagnostic is motivated by the published RefChecker abstract. Its exact implementation would require a separate method and code inspection.",
+              "kind": "proposal",
+              "citationIds": [
+                "veriscore-2024",
+                "refchecker-2024",
+                "alce-2023"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "ablations-stress",
+              "text": "Prespecify slices with conflicting identifiers, inaccessible versions, sparse metadata, evidence dispersed across sections, and partial or contradictory support. Use naturally occurring reuse strata and selectively constructed matched packets to examine how the policy depends on repeated references. Preserve the relevant passage pool when varying reuse opportunities and record resulting changes in group count and cost. Report behavior when identities are mostly simple, every reference is distinct, or initialization consumes most of the cap.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024",
+                "veriscore-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "ablations-transfer",
+              "text": "Use separate, source-disjoint evaluations that withhold a domain or a generator family from policy fitting and threshold tuning. Keep the transfer protocols separate from the main three-domain and two-family comparison. Assess sensitivity to loss weights, score calibration, action-cost bounds, and continuation horizons. Transfer and rare-error strata remain exploratory unless independently sized and preregistered for confirmatory inference.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "planned-results-and-decision-rules",
+          "title": "Planned Results Presentation and Falsification Criteria",
+          "paragraphs": [
+            {
+              "id": "planned-results-unavailable",
+              "text": "The supplied evidence inventory contains no execution records, collected joint labels, trained verifier, baseline outputs, or resource ledgers. All benchmark counts, budget levels, coverage thresholds, and comparison margins in this manuscript are design parameters. The related literature supports the motivation and choice of controls. The proposal makes no empirical performance claim.",
+              "kind": "limitation",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "planned-results-displays",
+              "text": "Report risk against coverage at each budget, correct decisive coverage against charged tokens, and the allocation of actions across identity, retrieval, support, and escalation. Give counts of every accepted and unresolved outcome and every operational failure. Show the frozen operating points on descriptive risk–coverage curves. Include both the full set of assigned packets and distinct natural and controlled summaries.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "planned-results-criterion",
+              "text": "A budget-specific confirmatory claim requires compliant ledgers, adequate component and acceptance counts, and test coverage within the frozen tolerance. The multiplicity-controlled upper confidence bound for adaptive minus comparator conditional false-acceptance risk must fall below minus two percentage points. Report all-accepted risk bounds, evidence-audit failures, and spurious acceptances alongside that result. If these qualifications could reverse the interpretation, restrict the conclusion to accepted determinate groups at the measured operating points. A claim of superiority at every budget requires the criterion to hold at all four declared caps.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "planned-results-falsification",
+              "text": "The matched comparison estimates the effect of replacing the scheduling policy under the specified components and resource ceilings. Report actual charges alongside risk and coverage because policies can use different fractions of the same cap. Use the matched ablations to assess whether any advantage depends on reuse, retrieval, or escalation. If the result misses the superiority criterion, report whether the confidence interval excludes a useful gain or leaves it unresolved. Benchmark quality and replay validity require their own checks.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": [
+            {
+              "id": "planned-results-register",
+              "caption": "Planned outputs and the evidence needed to interpret them.",
+              "columns": [
+                "Measurement",
+                "Planned report",
+                "Current status"
+              ],
+              "rows": [
+                [
+                  "Natural-case comparison",
+                  "Paired risk difference, coverage, accepted counts, and uncertainty against the frozen composite comparator",
+                  "Unavailable"
+                ],
+                [
+                  "Controlled diagnosis",
+                  "Outcomes by perturbation assignment, adjudicated label, and evidence availability",
+                  "Unavailable"
+                ],
+                [
+                  "Resource compliance",
+                  "Known and conservative token charges, requests, violations, latency, and cost",
+                  "Unavailable"
+                ],
+                [
+                  "Evidence justification",
+                  "Observed identity and passage evidence behind accepted outcomes, including extra or altered emissions",
+                  "Unavailable"
+                ],
+                [
+                  "Mechanism ablations",
+                  "Matched comparisons for reuse, learned utility, escalation, and support checks",
+                  "Unavailable"
+                ],
+                [
+                  "Annotation quality",
+                  "Agreement, adjudication reasons, unresolved counts, and alignment errors",
+                  "Unavailable"
+                ]
+              ],
+              "kind": "planned",
+              "evidenceIds": []
+            }
+          ]
+        },
+        {
+          "id": "limitations-and-responsible-use",
+          "title": "Limitations and Responsible Interpretation",
+          "paragraphs": [
+            {
+              "id": "limitations-support-truth",
+              "text": "A paper may support an assertion even when its findings are disputed, retracted, or irreproducible. An independently true claim can also be attributed to the wrong work. The verifier's decisions concern the recorded identity and evidence scope. Missing database records, inaccessible documents, and exhausted budgets leave uncertainty about the reference and cannot justify accusations of fabrication.",
+              "kind": "limitation",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "limitations-access-versions",
+              "text": "Scholarly indexes can inherit the same metadata errors. Paywalls, changing URLs, incomplete extraction, and non-equivalent versions limit the evidence available for both annotation and verification. Tables, captions, equations, and supplements can determine whether a claim is supported. Freezing artifacts preserves the available record, including those gaps. The replay scope must accompany conclusions about support.",
+              "kind": "limitation",
+              "citationIds": [
+                "sourcecheckup-2025",
+                "hallucinator-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "limitations-estimation-cost",
+              "text": "Utility estimates can overfit controlled edits and generator-specific errors. Shared judges can produce correlated mistakes, and an adaptive policy can repeatedly seek confirmation of an early error. Conditional risk can also hide differences in which cases methods accept. The planned evidence audit and coverage by stratum help expose these patterns. A logical-token cap controls one resource. Network traffic, CPU time, elapsed time, and billing require their own measurements.",
+              "kind": "limitation",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "limitations-literature-evidence",
+              "text": "The literature review identifies close predecessors through targeted consultation. It leaves broader novelty unresolved. Several sources were available in the supplied material only as abstracts, opening passages, or dataset metadata. Their detailed annotation rules, software behavior, benchmark integrity, and reuse conditions require fuller inspection before replication or benchmark use. The joint benchmark still requires construction, annotation, split and license audits, and a feasibility pilot. The proposed sample size may provide limited precision once clustering, abstention, and unresolved gold reduce the number of informative decisions.",
+              "kind": "limitation",
+              "citationIds": [
+                "ais-2023",
+                "factscore-2023",
+                "refchecker-2024",
+                "citeme-2024",
+                "citecheck-lee-2026",
+                "manual-reference-dataset-2026"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "limitations-security-release",
+              "text": "Snapshot redistribution depends on licensing, access rights, and privacy. A release can provide hashes and lawful-access instructions for artifacts it cannot distribute. Exact replay still depends on recovering the inspected content or obtaining authorized access to the frozen copy. Live-service testing addresses a separate question about the sources and interfaces available at the time of testing.",
+              "kind": "limitation",
+              "citationIds": [
+                "sourcecheckup-2025"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "reproducibility-and-conclusion",
+          "title": "Reproducibility Plan and Conclusion",
+          "paragraphs": [
+            {
+              "id": "reproducibility-artifacts",
+              "text": "The planned release includes the packet inventory, prompts and model settings, annotation and adjudication guide, construction provenance, parent–variant links, frozen splits, source identities, and failure logs where permitted. Method artifacts will specify exact prompts, tokenizer versions, the bounded action catalog, rollout and calibration procedures, loss weights, baseline-selection rules, and the evaluation analysis. Report preprocessing, annotation, and policy fitting separately from inference costs.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            },
+            {
+              "id": "reproducibility-ledgers",
+              "text": "Versioned manifests will bind evaluation runs to answer packets, metadata replies, document hashes, index construction, and configuration. The audit utility will reconcile token charges, conservative failure charges, released capacity, and reporting usage against each action's reservation. It will check that no step exceeded its admitted envelope and report any run with insufficient accounting evidence. Store the exact evidence exposed to every judge under the associated source and version identifiers. Where model behavior is stochastic or the service cannot be pinned, replay can reproduce the observations and audit recorded outputs while repeated inference may yield different judgments.",
+              "kind": "proposal",
+              "citationIds": [
+                "attributionbench-2024"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "reproducibility-access",
+              "text": "For restricted artifacts, retain their provenance and report exactly which comparisons require authorized access. Hashes can authenticate a recovered file. SourceCheckup's data availability statement illustrates how a public dataset can omit the original cited webpages. The release plan therefore distinguishes rerunning an audit on the frozen corpus from reacquiring content through current services.",
+              "kind": "limitation",
+              "citationIds": [
+                "sourcecheckup-2025"
+              ],
+              "evidenceIds": []
+            },
+            {
+              "id": "conclusion-question",
+              "text": "The proposed verifier makes claim-specific support checks compete for the same budget as source identity checks whose value can extend across several claims. The study tests whether predicted loss reduction improves those allocation decisions over strong composites with shared reuse and evidence access. The result depends on the joint annotations, the credibility of the replay environment, and matched measurements under the enforced caps.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        }
+      ],
+      "limitations": [
+        "The manuscript presents a proposal. No benchmark collection, annotation, training, baseline execution, or measured result is evidenced in the supplied material.",
+        "The planned 1,200 groups and four budget levels are design parameters. Precision at matched coverage is unverified, especially for the natural test slice after grouping by shared works.",
+        "Joint gold labels, corpus access, version coverage, split integrity, license conditions, and the proposed evidence-audit protocol remain unvalidated.",
+        "Bibliographic identity, access, and original-source support depend on the evidence available in the declared environment. They do not establish scientific truth or research quality.",
+        "A strict inference-token cap depends on auditable bounds for serialized inputs, outputs, hidden or extra usage, and retries. That eligibility must be established for the chosen execution interfaces.",
+        "The scheduler provides no allocation optimality guarantee. Complementary actions, inaccurate risk scores, and shared judge errors can remove or reverse an advantage.",
+        "The fixed answer generators, chosen domains, and controlled perturbations limit deployment and transfer claims.",
+        "Targeted literature consultation, recent preprints, and abstract- or record-level sources leave novelty, benchmark readiness, and implementation fidelity open.",
+        "Frozen source replay can be incomplete when required artifacts cannot be redistributed or recovered."
+      ]
+    },
+    "issues": [
+      {
+        "severity": "warning",
+        "message": "Decision is a conditional pass as a research proposal with the listed edits. The manuscript claims no completed experiment or measured result. The supplied evidence inventory is empty. No uncorrected substantive error was identified in the reviewable record.",
+        "sectionId": null
+      },
+      {
+        "severity": "warning",
+        "message": "Strict-cap eligibility remains unverified for the intended inference and retrieval interfaces. It depends on enforceable bounds and auditable usage, including retrieval-dependent input, hidden tokens, failed calls, and retries.",
+        "sectionId": "budget-and-objective"
+      },
+      {
+        "severity": "warning",
+        "message": "The joint corpus, version linkage, annotation quality, split integrity, and replay access remain unverified. The proposed manifest and annotation protocol specify how to document them.",
+        "sectionId": "benchmark-construction"
+      },
+      {
+        "severity": "warning",
+        "message": "Confirmatory feasibility is open. The nominal natural test slice may yield too few independent components or accepted determinate groups to resolve a two-percentage-point margin across four budgets.",
+        "sectionId": "evaluation-protocol"
+      }
+    ],
+    "limitations": [
+      "The review used only the supplied manuscript, source records, and evidence inventory. Attribution was checked to the recorded source versions and reading scope. Full source contents, code, and dataset files were not independently inspected.",
+      "No experiments or power analyses were run. The review assesses the proposed design and its stated conditions, with implementation and empirical feasibility still open."
+    ]
+  },
+  "pdf": {
+    "method": "verified-local-build",
+    "compiledAt": "2026-12-01T12:59:37.035Z",
+    "sha256": {
+      "main.tex": "0d9e9c251cc267cdd714db930cd53637d37700c73a0062cca7ab57146fa53215",
+      "references.bib": "1fb73aa895fc7237b7eb940e2bfd70c12a5b07a54a32121f5f72ad48f6064498",
+      "paper.pdf": "3ce53424384ce30cb2a7d68e9db53fd7edad284e2dba9079c83a1cebcbbcf0ee"
+    }
+  }
+}
