@@ -1,0 +1,313 @@
+{
+  "idea": "Make evidence traceable when research agents turn an idea into a manuscript.",
+  "sources": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "ai-scientist-v2",
+        "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+        "authors": [
+          "Yutaro Yamada",
+          "Robert Tjarko Lange",
+          "Cong Lu",
+          "Shengran Hu",
+          "Chris Lu",
+          "Jakob Foerster",
+          "Jeff Clune",
+          "David Ha"
+        ],
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2504.08066",
+        "doi": null,
+        "accessedAt": "2026-11-05",
+        "readLevel": "abstract",
+        "notes": "The public abstract describes hypothesis generation, experiment execution, analysis, visual feedback and manuscript writing. This example uses that workflow description; it does not independently verify reported experimental outcomes."
+      }
+    ],
+    "searchLog": [
+      {
+        "query": "AI Scientist v2 experiment evidence manuscript workflow",
+        "url": "https://arxiv.org/abs/2504.08066",
+        "outcome": "Public abstract used as a workflow reference for this manually authored example."
+      }
+    ],
+    "limitations": [
+      "This is a manually authored example, not a live research or model run. Only the cited abstract was consulted."
+    ]
+  },
+  "outline": {
+    "schemaVersion": 1,
+    "title": "Evidence-Linked Manuscripts for Research Agents: A Research Proposal",
+    "researchQuestion": "Can explicit links between manuscript claims and their evidence improve researchers’ ability to detect unsupported claims and revise a draft?",
+    "contribution": "A proposed structured manuscript and evaluation protocol, with no empirical performance claim.",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "purpose": "Explain why traceability matters when an agent writes a manuscript.",
+        "citationIds": [
+          "ai-scientist-v2"
+        ]
+      },
+      {
+        "id": "related-work",
+        "title": "Related Work",
+        "purpose": "Connect this proposal to the consulted research workflow.",
+        "citationIds": [
+          "ai-scientist-v2"
+        ]
+      },
+      {
+        "id": "method",
+        "title": "Proposed Method",
+        "purpose": "Describe stable claims and explicit evidence links.",
+        "citationIds": []
+      },
+      {
+        "id": "evaluation",
+        "title": "Planned Evaluation",
+        "purpose": "Define measurements without claiming they have been run.",
+        "citationIds": []
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "purpose": "Separate validation, evidence and scientific correctness.",
+        "citationIds": []
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "purpose": "Summarize the proposed contribution and next step.",
+        "citationIds": []
+      }
+    ]
+  },
+  "paper": {
+    "schemaVersion": 1,
+    "title": "Evidence-Linked Manuscripts for Research Agents: A Research Proposal",
+    "language": "english",
+    "abstract": "Research agents increasingly combine literature analysis, experimentation and manuscript writing. Their outputs still need a clear connection between scientific statements and supporting material. We propose a structured manuscript format that links paragraph identifiers to literature records and supplied measurements, paired with a reading interface for local revision. A planned evaluation will study unsupported-claim detection, evidence-tracing errors and revision effort. This document is a manually authored interface example; no experiment or model generation was performed.",
+    "status": "proposal",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Introduction",
+        "paragraphs": [
+          {
+            "id": "introduction-p1",
+            "text": "A research agent can produce fluent prose before a reader knows which statements follow from literature, which are hypotheses, and which come from measured observations. A useful writing workflow should expose these distinctions at the point of reading. The AI Scientist-v2 describes a broader research loop that includes experiments, analysis and manuscript writing; this proposal focuses on the handoff from such evidence to a document.",
+            "kind": "background",
+            "citationIds": [
+              "ai-scientist-v2"
+            ],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      },
+      {
+        "id": "related-work",
+        "title": "Related Work",
+        "paragraphs": [
+          {
+            "id": "related-work-p1",
+            "text": "The AI Scientist-v2 abstract describes an experiment manager and an iterative scientific workflow. It also reports a vision-language feedback loop for figures. These are useful design precedents for treating the paper as an output of recorded research activity. The present abstract-only reading does not establish a comprehensive literature gap or justify claiming that the proposed evidence interface is novel.",
+            "kind": "background",
+            "citationIds": [
+              "ai-scientist-v2"
+            ],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      },
+      {
+        "id": "method",
+        "title": "Proposed Method",
+        "paragraphs": [
+          {
+            "id": "method-p1",
+            "text": "We propose an evidence-linked manuscript format. Each paragraph has a stable identifier, a claim type, citation identifiers and optional measurement identifiers. Research-plan paragraphs remain labelled as proposals. Measured-result paragraphs are permitted only when the workspace includes a corresponding user-supplied result record. A deterministic validator checks cross-references, while a separate scientific review assesses whether the source actually supports the claim.",
+            "kind": "proposal",
+            "citationIds": [],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      },
+      {
+        "id": "evaluation",
+        "title": "Planned Evaluation",
+        "paragraphs": [
+          {
+            "id": "evaluation-p1",
+            "text": "The evaluation should compare an ordinary generated draft with an evidence-linked draft on the same research briefs. Human readers would identify unsupported claims, trace selected numbers to their records and revise a designated method paragraph. Record task completion, traceability errors, revision time and participant explanations. Randomize presentation order and preserve failed tasks in the analysis. No participants have been recruited and no measurements have been collected for this proposal.",
+            "kind": "proposal",
+            "citationIds": [],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "paragraphs": [
+          {
+            "id": "limitations-p1",
+            "text": "A valid identifier does not make a source trustworthy, and a supplied measurement may still be incorrect. Abstract-only literature review misses details and contradictory findings. Human evaluation can be affected by familiarity with the topic and by differences in draft quality. These limitations require full-text checking, provenance inspection and a pre-specified evaluation protocol before drawing empirical conclusions.",
+            "kind": "limitation",
+            "citationIds": [],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "paragraphs": [
+          {
+            "id": "conclusion-p1",
+            "text": "This proposal makes the path from research evidence to manuscript claims visible and editable. The immediate next step is to implement the format, collect a bounded set of realistic briefs and run the planned comparison. The current document demonstrates the artifact interface only; it provides no evidence that the proposed workflow improves research outcomes.",
+            "kind": "proposal",
+            "citationIds": [],
+            "evidenceIds": []
+          }
+        ],
+        "equations": [],
+        "tables": []
+      }
+    ],
+    "limitations": [
+      "No experiments have been run; the evaluation is a proposal.",
+      "Source metadata and the public abstract provide limited context; citation support requires further full-text review."
+    ]
+  },
+  "review": {
+    "schemaVersion": 1,
+    "paper": {
+      "schemaVersion": 1,
+      "title": "Evidence-Linked Manuscripts for Research Agents: A Research Proposal",
+      "language": "english",
+      "abstract": "Research agents increasingly combine literature analysis, experimentation and manuscript writing. Their outputs still need a clear connection between scientific statements and supporting material. We propose a structured manuscript format that links paragraph identifiers to literature records and supplied measurements, paired with a reading interface for local revision. A planned evaluation will study unsupported-claim detection, evidence-tracing errors and revision effort. This document is a manually authored interface example; no experiment or model generation was performed.",
+      "status": "proposal",
+      "sections": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "paragraphs": [
+            {
+              "id": "introduction-p1",
+              "text": "A research agent can produce fluent prose before a reader knows which statements follow from literature, which are hypotheses, and which come from measured observations. A useful writing workflow should expose these distinctions at the point of reading. The AI Scientist-v2 describes a broader research loop that includes experiments, analysis and manuscript writing; this proposal focuses on the handoff from such evidence to a document.",
+              "kind": "background",
+              "citationIds": [
+                "ai-scientist-v2"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "related-work",
+          "title": "Related Work",
+          "paragraphs": [
+            {
+              "id": "related-work-p1",
+              "text": "The AI Scientist-v2 abstract describes an experiment manager and an iterative scientific workflow. It also reports a vision-language feedback loop for figures. These are useful design precedents for treating the paper as an output of recorded research activity. The present abstract-only reading does not establish a comprehensive literature gap or justify claiming that the proposed evidence interface is novel.",
+              "kind": "background",
+              "citationIds": [
+                "ai-scientist-v2"
+              ],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "method",
+          "title": "Proposed Method",
+          "paragraphs": [
+            {
+              "id": "method-p1",
+              "text": "We propose an evidence-linked manuscript format. Each paragraph has a stable identifier, a claim type, citation identifiers and optional measurement identifiers. Research-plan paragraphs remain labelled as proposals. Measured-result paragraphs are permitted only when the workspace includes a corresponding user-supplied result record. A deterministic validator checks cross-references, while a separate scientific review assesses whether the source actually supports the claim.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "evaluation",
+          "title": "Planned Evaluation",
+          "paragraphs": [
+            {
+              "id": "evaluation-p1",
+              "text": "The evaluation should compare an ordinary generated draft with an evidence-linked draft on the same research briefs. Human readers would identify unsupported claims, trace selected numbers to their records and revise a designated method paragraph. Record task completion, traceability errors, revision time and participant explanations. Randomize presentation order and preserve failed tasks in the analysis. No participants have been recruited and no measurements have been collected for this proposal.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "limitations",
+          "title": "Limitations",
+          "paragraphs": [
+            {
+              "id": "limitations-p1",
+              "text": "A valid identifier does not make a source trustworthy, and a supplied measurement may still be incorrect. Abstract-only literature review misses details and contradictory findings. Human evaluation can be affected by familiarity with the topic and by differences in draft quality. These limitations require full-text checking, provenance inspection and a pre-specified evaluation protocol before drawing empirical conclusions.",
+              "kind": "limitation",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion",
+          "paragraphs": [
+            {
+              "id": "conclusion-p1",
+              "text": "This proposal makes the path from research evidence to manuscript claims visible and editable. The immediate next step is to implement the format, collect a bounded set of realistic briefs and run the planned comparison. The current document demonstrates the artifact interface only; it provides no evidence that the proposed workflow improves research outcomes.",
+              "kind": "proposal",
+              "citationIds": [],
+              "evidenceIds": []
+            }
+          ],
+          "equations": [],
+          "tables": []
+        }
+      ],
+      "limitations": [
+        "No experiments have been run; the evaluation is a proposal.",
+        "Source metadata and the public abstract provide limited context; citation support requires further full-text review."
+      ]
+    },
+    "issues": [
+      {
+        "severity": "warning",
+        "message": "Only one abstract is used in this illustrative example; a real manuscript requires a broader, current literature review.",
+        "sectionId": "related-work"
+      }
+    ],
+    "limitations": [
+      "This review is manually authored to demonstrate artifact handling, not an independent scientific assessment."
+    ]
+  }
+}

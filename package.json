@@ -1,5 +1,20 @@
 {
-  "dependencies": {
-    "@vercel/analytics": "^1.5.0"
-  }
+  "name": "researchgpt",
+  "version": "2.0.0",
+  "description": "Turn an idea into an evidence-linked paper in a local workspace with your own model API, Codex or DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.11" },
+  "bin": { "researchgpt": "skills/researchgpt/scripts/researchgpt.mjs" },
+  "scripts": {
+    "start": "node skills/researchgpt/scripts/researchgpt.mjs",
+    "serve": "node skills/researchgpt/scripts/researchgpt.mjs serve",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "demo": "node skills/researchgpt/scripts/researchgpt.mjs demo"
+  },
+  "files": ["skills/", ".codex-plugin/", "assets/", "site/", "README.md", "SECURITY.md", "LICENSE"],
+  "repository": { "type": "git", "url": "git+https://github.com/Scodive/ResearchGPT.git" },
+  "keywords": ["research", "agent-skills", "codex", "deepseek-harness", "paper", "latex"]
 }

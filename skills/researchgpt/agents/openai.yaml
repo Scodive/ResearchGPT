@@ -1,0 +1,4 @@
+interface:
+  display_name: "ResearchGPT"
+  short_description: "Turn one idea into an evidence-linked, editable paper"
+  default_prompt: "Use $researchgpt to turn my idea into a sourced paper draft with a readable preview and LaTeX project."

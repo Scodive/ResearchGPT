@@ -1,5 +1,12 @@
-.vercel
-node_modules
-.next
-package-lock.json
-tsconfig.json
+.DS_Store
+node_modules/
+dist/
+researchgpt-runs/
+.researchgpt/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+__pycache__/
+outputs/

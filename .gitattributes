@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.jpg binary
+*.JPG binary
+skills/researchgpt/vendor/temml/temml.mjs -whitespace

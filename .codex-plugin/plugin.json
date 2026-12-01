@@ -1,0 +1,15 @@
+{
+  "name": "researchgpt",
+  "version": "2.0.0",
+  "description": "Turn an idea into an evidence-linked paper using your own agent. Includes resumable local workspaces, readable previews and LaTeX export. No hosted API or bundled credentials.",
+  "author": { "name": "Scodive" },
+  "repository": "https://github.com/Scodive/ResearchGPT",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ResearchGPT",
+    "shortDescription": "One idea. A paper you can trace and edit.",
+    "logo": "./assets/researchgpt.svg",
+    "composerIcon": "./assets/researchgpt.svg"
+  }
+}
