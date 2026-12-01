@@ -24,7 +24,8 @@ const plugin = JSON.parse(await fs.readFile('.codex-plugin/plugin.json', 'utf8')
 if (pkg.version !== plugin.version || pkg.dependencies || pkg.devDependencies) throw new Error('Version mismatch or unexpected runtime dependencies');
 const skill = await fs.readFile('skills/researchgpt/SKILL.md', 'utf8');
 if (!/^---\nname: researchgpt\ndescription: .+\n---/s.test(skill)) throw new Error('Invalid skill frontmatter');
-for (const name of ['frontend', 'backend', 'app/api', 'pages/api']) {
+// frontend/vercel.json supports existing projects whose Vercel root is frontend.
+for (const name of ['frontend/app', 'frontend/package.json', 'backend', 'app/api', 'pages/api']) {
   try { await fs.access(name); throw new Error(`Retired API/application directory still exists: ${name}`); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 process.stdout.write(`Checked ${files.length} files for syntax, manifest consistency, credential patterns and retired v1 routes.\n`);

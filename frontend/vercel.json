@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "cd .. && node scripts/build.mjs && cp -R dist frontend/",
+  "outputDirectory": "dist"
+}
